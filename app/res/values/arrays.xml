@@ -1,67 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="set_analogstick_items">
-        <item>Off</item>
-        <item>FPS Mode</item>
-        <item>Stick Mode</item>
-        <item>Pointer Mode</item>
+        <item>Desligado</item>
+        <item>Modo FPS</item>
+        <item>Modo analógico</item>
+        <item>Modo ponteiro</item>
     </string-array>
     <string-array name="set_audio_latency_items">
-        <item>Low</item>
-        <item>Medium</item>
-        <item>High</item>
-        <item>Very High</item>
+        <item>Baixa</item>
+        <item>Média</item>
+        <item>Alta</item>
+        <item>Muito alta</item>
     </string-array>
     <string-array name="set_autofire_frequency">
-        <item>Speed 1 (fastest)</item>
-        <item>Speed 2</item>
-        <item>Speed 3</item>
-        <item>Speed 4</item>
-        <item>Speed 5 (slowest)</item>
+        <item>Velocidade 1 (mais rápida)</item>
+        <item>Velocidade 2</item>
+        <item>Velocidade 3</item>
+        <item>Velocidade 4</item>
+        <item>Velocidade 5 (mais lenta)</item>
     </string-array>
     <string-array name="set_autosave_type">
-        <item>Disabled</item>
-        <item>On Pause/Suspend</item>
-        <item>Every 5 Minutes</item>
-        <item>Every 15 Minutes</item>
-        <item>Every 30 Minutes</item>
+        <item>Desativado</item>
+        <item>Ao pausar/suspender</item>
+        <item>A cada 5 minutos</item>
+        <item>A cada 15 minutos</item>
+        <item>A cada 30 minutos</item>
     </string-array>
     <string-array name="set_cheat_menu_tv">
-        <item>Add new cheat</item>
-        <item>Disable all cheats</item>
-        <item>Edit selected cheat</item>
+        <item>Nova trapaça</item>
+        <item>Desativar todas</item>
+        <item>Editar selecionada</item>
     </string-array>
     <string-array name="set_editor_endmenu_tv">
-        <item>Save as global layout</item>
-        <item>Save as game layout</item>
-        <item>Continue editing</item>
-        <item>Exit without saving</item>
+        <item>Salvar como layout global</item>
+        <item>Salvar como layout do jogo</item>
+        <item>Continuar editando</item>
+        <item>Sair sem salvar</item>
     </string-array>
     <string-array name="set_editor_startmenu_tv">
-        <item>Use default layout</item>
-        <item>Load global layout</item>
-        <item>Load game layout</item>
+        <item>Usar layout padrão</item>
+        <item>Carregar layout global</item>
+        <item>Carregar layout do jogo</item>
     </string-array>
     <string-array name="set_extdisplay_screen">
-        <item>Top Screen</item>
-        <item>Bottom Screen</item>
+        <item>Tela de cima</item>
+        <item>Tela de baixo</item>
     </string-array>
     <string-array name="set_extdisplay_type">
-        <item>Clone Device</item>
-        <item>Correct Aspect Ratio</item>
-        <item>Fullscreen</item>
+        <item>Clonar aparelho</item>
+        <item>Proporção correta</item>
+        <item>Tela cheia</item>
     </string-array>
     <string-array name="set_extra_funcs">
-        <item>Disabled</item>
-        <item>Fast-Forward</item>
-        <item>Quick-Save</item>
-        <item>Quick-Load</item>
-        <item>Swap Top/Bottom Screens</item>
-        <item>Swap 1 and 2 Screen Layouts</item>
-        <item>Show/Hide Virtual Buttons</item>
-        <item>Simulate Microphone Noise</item>
-        <item>Cycle Landscape Layouts</item>
-        <item>Toggle Rapid-Fire</item>
+        <item>Desativado</item>
+        <item>Avanço rápido</item>
+        <item>Salvar rápido</item>
+        <item>Carregar rápido</item>
+        <item>Trocar telas cima/baixo</item>
+        <item>Alternar layouts 1 e 2</item>
+        <item>Mostrar/ocultar botões</item>
+        <item>Simular sopro no microfone</item>
+        <item>Alternar layouts paisagem</item>
+        <item>Ligar/desligar turbo</item>
     </string-array>
     <string-array name="set_ffwd_speed_items">
         <item>50%</item>
@@ -69,24 +69,24 @@
         <item>200%</item>
         <item>300%</item>
         <item>400%</item>
-        <item>Unlimited</item>
+        <item>Sem limite</item>
     </string-array>
     <string-array name="set_filer_items">
-        <item>None</item>
+        <item>Nenhum</item>
         <item>Linear</item>
         <item>Scale2X</item>
         <item>HQ2X</item>
         <item>Quilez</item>
     </string-array>
     <string-array name="set_filer_items_1cpu">
-        <item>None</item>
+        <item>Nenhum</item>
         <item>Linear</item>
         <item>Quilez</item>
     </string-array>
     <string-array name="set_fs_items">
-        <item>None</item>
+        <item>Nenhum</item>
         <item>Manual</item>
-        <item>Auto</item>
+        <item>Automático</item>
     </string-array>
     <string-array name="set_fw_colors">
         <item>Light Slate Gray</item>
@@ -115,136 +115,136 @@
         <item>Español</item>
     </string-array>
     <string-array name="set_gm_layouts">
-        <item>Landscape 1:1</item>
-        <item>Landscape x:1</item>
-        <item>Portrait 1:1</item>
-        <item>Landscape Aspect</item>
-        <item>Landscape Fullscreen</item>
+        <item>Paisagem 1:1</item>
+        <item>Paisagem x:1</item>
+        <item>Retrato 1:1</item>
+        <item>Paisagem proporcional</item>
+        <item>Paisagem tela cheia</item>
     </string-array>
     <string-array name="set_gm_layouts_tv">
-        <item>Landscape 1:1</item>
-        <item>Landscape x:1</item>
-        <item>Portrait 1:1</item>
-        <item>Landscape Aspect</item>
-        <item>Landscape Fullscreen</item>
-        <item>Portrait rotate-left</item>
-        <item>Portrait rotate-right</item>
+        <item>Paisagem 1:1</item>
+        <item>Paisagem x:1</item>
+        <item>Retrato 1:1</item>
+        <item>Paisagem proporcional</item>
+        <item>Paisagem tela cheia</item>
+        <item>Retrato girado à esquerda</item>
+        <item>Retrato girado à direita</item>
     </string-array>
     <string-array name="set_mapping_default">
-        <item>D-Pad;D-Pad, Navigate Menus</item>
-        <item>Left Stick;D-Pad, Navigate Menus</item>
+        <item>D-Pad;Direcional, Navegar nos menus</item>
+        <item>Left Stick;Direcional, Navegar nos menus</item>
         <item>Y;X</item>
         <item>X;Y</item>
-        <item>B;A, Cancel in Menus</item>
-        <item>A;B, Confirm in Menus</item>
+        <item>B;A, Cancelar nos menus</item>
+        <item>A;B, Confirmar nos menus</item>
         <item>Play;Start</item>
-        <item>Back;Open Menu</item>
-        <item>L1;L-trigger</item>
-        <item>R1;R-trigger</item>
-        <item>L3;Swap Screens</item>
-        <item>R3;Swap 1 and 2 Screen Layouts</item>
+        <item>Back;Abrir menu</item>
+        <item>L1;Gatilho L</item>
+        <item>R1;Gatilho R</item>
+        <item>L3;Trocar telas</item>
+        <item>R3;Alternar layouts 1 e 2</item>
     </string-array>
     <string-array name="set_mapping_moga_pocket">
-        <item>Left Stick;D-Pad, Navigate Menus</item>
+        <item>Left Stick;Direcional, Navegar nos menus</item>
         <item>Y;X</item>
         <item>X;Y</item>
-        <item>B;A, Cancel in Menus</item>
-        <item>A;B, Confirm in Menus</item>
+        <item>B;A, Cancelar nos menus</item>
+        <item>A;B, Confirmar nos menus</item>
         <item>L;L</item>
         <item>R;R</item>
         <item>Start;Start</item>
-        <item>Select;Open Menu</item>
-        <item>Select+L;Quick-Load</item>
-        <item>Select+R;Quick-Save</item>
-        <item>Select+X;Fast-Forward</item>
-        <item>Select+Y;Swap Screens</item>
+        <item>Select;Abrir menu</item>
+        <item>Select+L;Carregar rápido</item>
+        <item>Select+R;Salvar rápido</item>
+        <item>Select+X;Avanço rápido</item>
+        <item>Select+Y;Trocar telas</item>
     </string-array>
     <string-array name="set_mapping_moga_pro">
-        <item>D-Pad;D-Pad, Navigate Menus</item>
-        <item>Left Stick;D-Pad, Navigate Menus</item>
+        <item>D-Pad;Direcional, Navegar nos menus</item>
+        <item>Left Stick;Direcional, Navegar nos menus</item>
         <item>Y;X</item>
         <item>X;Y</item>
-        <item>B;A, Cancel in Menus</item>
-        <item>A;B, Confirm in Menus</item>
+        <item>B;A, Cancelar nos menus</item>
+        <item>A;B, Confirmar nos menus</item>
         <item>L2;L</item>
         <item>R2;R</item>
         <item>Start;Start</item>
         <item>Select;Select</item>
-        <item>L3;Open Menu</item>
-        <item>R3+L1;Quick-Load</item>
-        <item>R3+R1;Quick-Save</item>
-        <item>L1;Swap Screens</item>
-        <item>R1;Fast-Forward</item>
+        <item>L3;Abrir menu</item>
+        <item>R3+L1;Carregar rápido</item>
+        <item>R3+R1;Salvar rápido</item>
+        <item>L1;Trocar telas</item>
+        <item>R1;Avanço rápido</item>
     </string-array>
     <string-array name="set_mapping_shield">
-        <item>D-Pad;D-Pad, Navigate Menus</item>
-        <item>Left Stick;D-Pad, Navigate Menus</item>
+        <item>D-Pad;Direcional, Navegar nos menus</item>
+        <item>Left Stick;Direcional, Navegar nos menus</item>
         <item>Y;X</item>
         <item>X;Y</item>
-        <item>B;A, Cancel in Menus</item>
-        <item>A;B, Confirm in Menus</item>
+        <item>B;A, Cancelar nos menus</item>
+        <item>A;B, Confirmar nos menus</item>
         <item>Play;Start</item>
-        <item>Back;Open Menu</item>
-        <item>L1;Touchscreen Pointer press</item>
-        <item>R1;Fast-Forward</item>
+        <item>Back;Abrir menu</item>
+        <item>L1;Toque do ponteiro</item>
+        <item>R1;Avanço rápido</item>
         <item>L2;L</item>
         <item>R2;R</item>
-        <item>L3;Swap Screens</item>
-        <item>R3;Swap 1 and 2 Screen Layouts</item>
+        <item>L3;Trocar telas</item>
+        <item>R3;Alternar layouts 1 e 2</item>
     </string-array>
     <string-array name="set_mapping_xperiaplay">
-        <item>D-Pad;D-Pad, Navigate Menus</item>
+        <item>D-Pad;Direcional, Navegar nos menus</item>
         <item>Select;Select</item>
         <item>Start;Start</item>
         <item>Triangle;X</item>
         <item>Square;Y</item>
-        <item>Circle;A, Cancel in Menus</item>
-        <item>X;B, Confirm in Menus</item>
+        <item>Circle;A, Cancelar nos menus</item>
+        <item>X;B, Confirmar nos menus</item>
         <item>L;L</item>
         <item>R;R</item>
-        <item>Menu;Open Menu</item>
+        <item>Menu;Abrir menu</item>
     </string-array>
     <string-array name="set_menu_button_position">
-        <item>Bottom</item>
-        <item>Top</item>
-        <item>Left</item>
-        <item>Right</item>
-        <item>Hidden</item>
+        <item>Embaixo</item>
+        <item>Em cima</item>
+        <item>Esquerda</item>
+        <item>Direita</item>
+        <item>Oculto</item>
     </string-array>
     <string-array name="set_mic_level_items">
-        <item>Low</item>
-        <item>Medium</item>
-        <item>High</item>
-        <item>Very High</item>
+        <item>Baixo</item>
+        <item>Médio</item>
+        <item>Alto</item>
+        <item>Muito alto</item>
     </string-array>
     <string-array name="set_rotation_type">
-        <item>Auto</item>
-        <item>Landscape</item>
-        <item>Reverse Landscape</item>
+        <item>Automático</item>
+        <item>Paisagem</item>
+        <item>Paisagem invertida</item>
     </string-array>
     <string-array name="set_rumble_dev">
-        <item>None</item>
-        <item>Controller</item>
-        <item>Internal</item>
+        <item>Nenhum</item>
+        <item>Controle</item>
+        <item>Aparelho</item>
     </string-array>
     <string-array name="set_rumble_dev_tv">
-        <item>None</item>
-        <item>Controller</item>
+        <item>Nenhum</item>
+        <item>Controle</item>
     </string-array>
     <string-array name="set_slot2_cart_type">
-        <item>None</item>
-        <item>GBA Cart</item>
-        <item>SRAM Cart</item>
+        <item>Nenhum</item>
+        <item>Cartucho GBA</item>
+        <item>Cartucho SRAM</item>
         <item>Rumble Pack</item>
-        <item>Motion Pack (Official)</item>
-        <item>Motion Pack (Homebrew)</item>
+        <item>Motion Pack (oficial)</item>
+        <item>Motion Pack (homebrew)</item>
     </string-array>
     <string-array name="set_sysdir_l">
-        <item>Default External Folder</item>
-        <item>Scoped Storage Folder</item>
+        <item>Pasta externa padrão</item>
+        <item>Pasta do armazenamento restrito</item>
     </string-array>
     <string-array name="set_sysdir_q">
-        <item>Default Internal Folder</item>
-        <item>Scoped Storage Folder</item>
+        <item>Pasta interna padrão</item>
+        <item>Pasta do armazenamento restrito</item>
     </string-array>
 </resources>

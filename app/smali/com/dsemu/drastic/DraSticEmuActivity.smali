@@ -2118,6 +2118,8 @@
 
     :cond_7
     :goto_3
+    invoke-static/range {p0 .. p0}, Lcom/dsemu/drastic/Full;->apply(Landroid/app/Activity;)V
+
     return-void
 .end method
 

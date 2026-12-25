@@ -995,6 +995,8 @@
     iput v6, v0, Lcom/dsemu/drastic/DraSticGlView$j;->H:I
 
     :cond_6
+    invoke-direct {v0, v2}, Lcom/dsemu/drastic/DraSticGlView$j;->fullStretch(Lf0/l;)V
+
     iget-boolean v6, v0, Lcom/dsemu/drastic/DraSticGlView$j;->L:Z
 
     if-eqz v6, :cond_7
@@ -3890,5 +3892,162 @@
     :goto_7
     iput-boolean v2, v0, Lcom/dsemu/drastic/DraSticGlView$j;->O:Z
 
+    return-void
+.end method
+
+.method private fullStretch(Lf0/l;)V
+    .locals 12
+
+    iget-object v0, p0, Lcom/dsemu/drastic/DraSticGlView$j;->Q:Lcom/dsemu/drastic/DraSticGlView;
+    invoke-static {v0}, Lcom/dsemu/drastic/DraSticGlView;->k0(Lcom/dsemu/drastic/DraSticGlView;)Z
+    move-result v0
+    if-nez v0, :fim
+
+    iget v0, p0, Lcom/dsemu/drastic/DraSticGlView$j;->C:I
+    iget v1, p0, Lcom/dsemu/drastic/DraSticGlView$j;->D:I
+    if-le v0, v1, :fim
+
+    const/high16 v2, 0x41200000    # 10.0f
+    const/high16 v3, -0x3ee00000    # -10.0f
+    const/high16 v4, 0x41200000    # 10.0f
+    const/high16 v5, -0x3ee00000    # -10.0f
+
+    iget v6, p1, Lf0/l;->a:F
+    iget v7, p1, Lf0/l;->b:F
+    iget v8, p1, Lf0/l;->c:F
+    iget v9, p1, Lf0/l;->d:F
+    cmpl-float v0, v7, v6
+    if-lez v0, :tela2
+    cmpl-float v0, v9, v8
+    if-lez v0, :tela2
+    invoke-static {v2, v6}, Ljava/lang/Math;->min(FF)F
+    move-result v2
+    invoke-static {v3, v7}, Ljava/lang/Math;->max(FF)F
+    move-result v3
+    invoke-static {v4, v8}, Ljava/lang/Math;->min(FF)F
+    move-result v4
+    invoke-static {v5, v9}, Ljava/lang/Math;->max(FF)F
+    move-result v5
+    :tela2
+
+    iget v6, p1, Lf0/l;->e:F
+    iget v7, p1, Lf0/l;->f:F
+    iget v8, p1, Lf0/l;->g:F
+    iget v9, p1, Lf0/l;->h:F
+    cmpl-float v0, v7, v6
+    if-lez v0, :soma
+    cmpl-float v0, v9, v8
+    if-lez v0, :soma
+    invoke-static {v2, v6}, Ljava/lang/Math;->min(FF)F
+    move-result v2
+    invoke-static {v3, v7}, Ljava/lang/Math;->max(FF)F
+    move-result v3
+    invoke-static {v4, v8}, Ljava/lang/Math;->min(FF)F
+    move-result v4
+    invoke-static {v5, v9}, Ljava/lang/Math;->max(FF)F
+    move-result v5
+    :soma
+
+    cmpl-float v0, v3, v2
+    if-lez v0, :fim
+    cmpl-float v0, v5, v4
+    if-lez v0, :fim
+
+    const/high16 v1, 0x40000000    # 2.0f
+    sub-float v10, v3, v2
+    div-float v10, v1, v10
+    sub-float v11, v5, v4
+    div-float v11, v1, v11
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    iget v6, p1, Lf0/l;->a:F
+    sub-float/2addr v6, v2
+    mul-float/2addr v6, v10
+    sub-float/2addr v6, v1
+    iput v6, p1, Lf0/l;->a:F
+
+    iget v6, p1, Lf0/l;->b:F
+    sub-float/2addr v6, v2
+    mul-float/2addr v6, v10
+    sub-float/2addr v6, v1
+    iput v6, p1, Lf0/l;->b:F
+
+    iget v6, p1, Lf0/l;->e:F
+    sub-float/2addr v6, v2
+    mul-float/2addr v6, v10
+    sub-float/2addr v6, v1
+    iput v6, p1, Lf0/l;->e:F
+
+    iget v6, p1, Lf0/l;->f:F
+    sub-float/2addr v6, v2
+    mul-float/2addr v6, v10
+    sub-float/2addr v6, v1
+    iput v6, p1, Lf0/l;->f:F
+
+    iget v6, p1, Lf0/l;->c:F
+    sub-float/2addr v6, v4
+    mul-float/2addr v6, v11
+    sub-float/2addr v6, v1
+    iput v6, p1, Lf0/l;->c:F
+
+    iget v6, p1, Lf0/l;->d:F
+    sub-float/2addr v6, v4
+    mul-float/2addr v6, v11
+    sub-float/2addr v6, v1
+    iput v6, p1, Lf0/l;->d:F
+
+    iget v6, p1, Lf0/l;->g:F
+    sub-float/2addr v6, v4
+    mul-float/2addr v6, v11
+    sub-float/2addr v6, v1
+    iput v6, p1, Lf0/l;->g:F
+
+    iget v6, p1, Lf0/l;->h:F
+    sub-float/2addr v6, v4
+    mul-float/2addr v6, v11
+    sub-float/2addr v6, v1
+    iput v6, p1, Lf0/l;->h:F
+
+    iget-object v0, p0, Lcom/dsemu/drastic/DraSticGlView$j;->Q:Lcom/dsemu/drastic/DraSticGlView;
+    invoke-static {v0}, Lcom/dsemu/drastic/DraSticGlView;->A(Lcom/dsemu/drastic/DraSticGlView;)I
+    move-result v0
+    const/4 v1, 0x5
+    if-eq v0, v1, :girado
+    const/4 v1, 0x6
+    if-eq v0, v1, :girado
+    goto :pixels
+
+    :girado
+    move v0, v10
+    move v10, v11
+    move v11, v0
+
+    :pixels
+
+    iget v6, p0, Lcom/dsemu/drastic/DraSticGlView$j;->E:I
+    int-to-float v6, v6
+    mul-float/2addr v6, v10
+    float-to-int v6, v6
+    iput v6, p0, Lcom/dsemu/drastic/DraSticGlView$j;->E:I
+
+    iget v6, p0, Lcom/dsemu/drastic/DraSticGlView$j;->F:I
+    int-to-float v6, v6
+    mul-float/2addr v6, v11
+    float-to-int v6, v6
+    iput v6, p0, Lcom/dsemu/drastic/DraSticGlView$j;->F:I
+
+    iget v6, p0, Lcom/dsemu/drastic/DraSticGlView$j;->G:I
+    int-to-float v6, v6
+    mul-float/2addr v6, v10
+    float-to-int v6, v6
+    iput v6, p0, Lcom/dsemu/drastic/DraSticGlView$j;->G:I
+
+    iget v6, p0, Lcom/dsemu/drastic/DraSticGlView$j;->H:I
+    int-to-float v6, v6
+    mul-float/2addr v6, v11
+    float-to-int v6, v6
+    iput v6, p0, Lcom/dsemu/drastic/DraSticGlView$j;->H:I
+
+    :fim
     return-void
 .end method
