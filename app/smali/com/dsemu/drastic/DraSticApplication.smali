@@ -25,5 +25,7 @@
 
     invoke-static {v0}, Lcom/dsemu/drastic/filesystem/DraSticPathCache;->setAppContext(Landroid/content/Context;)V
 
+    invoke-static {v0}, Lcom/dsemu/drastic/Dual;->init(Landroid/content/Context;)V
+
     return-void
 .end method

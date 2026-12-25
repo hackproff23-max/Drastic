@@ -333,7 +333,7 @@
 
     const/16 v2, 0x8a0
 
-    invoke-static {v0, v1, v2}, Lcom/dsemu/drastic/DraSticJNI;->fxLoad(Ljava/lang/String;II)I
+    invoke-static {v0, v1, v2}, Lcom/dsemu/drastic/Dual;->load(Ljava/lang/String;II)I
 
     move-result v0
 
@@ -1786,7 +1786,7 @@
 
     iget v12, v0, Lcom/dsemu/drastic/DraSticGlView$j;->D:I
 
-    invoke-static/range {v7 .. v12}, Lcom/dsemu/drastic/DraSticJNI;->fxSetup(IIIIII)V
+    invoke-static/range {v7 .. v12}, Lcom/dsemu/drastic/Dual;->setup(IIIIII)V
 
     iget-object v1, v0, Lcom/dsemu/drastic/DraSticGlView$j;->Q:Lcom/dsemu/drastic/DraSticGlView;
 
@@ -2058,7 +2058,7 @@
 
     move/from16 v21, v4
 
-    invoke-static/range {v12 .. v21}, Lcom/dsemu/drastic/DraSticJNI;->fxRender(IIIIIIIIIZ)V
+    invoke-static/range {v12 .. v21}, Lcom/dsemu/drastic/Dual;->render(IIIIIIIIIZ)V
 
     goto :goto_5
 
@@ -2095,7 +2095,7 @@
 
     move/from16 v31, v12
 
-    invoke-static/range {v22 .. v31}, Lcom/dsemu/drastic/DraSticJNI;->fxRender(IIIIIIIIIZ)V
+    invoke-static/range {v22 .. v31}, Lcom/dsemu/drastic/Dual;->render(IIIIIIIIIZ)V
 
     :cond_13
     :goto_5
@@ -3190,7 +3190,7 @@
 
     move/from16 v6, p3
 
-    invoke-static/range {v1 .. v6}, Lcom/dsemu/drastic/DraSticJNI;->fxSetup(IIIIII)V
+    invoke-static/range {v1 .. v6}, Lcom/dsemu/drastic/Dual;->setup(IIIIII)V
 
     return-void
 .end method

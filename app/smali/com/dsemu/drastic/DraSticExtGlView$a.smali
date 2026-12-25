@@ -630,7 +630,7 @@
 
     const/4 v9, 0x0
 
-    invoke-static {p1, v9, v0}, Lcom/dsemu/drastic/DraSticJNI;->extfxLoad(Ljava/lang/String;II)I
+    invoke-static {p1, v9, v0}, Lcom/dsemu/drastic/Dual;->extLoad(Ljava/lang/String;II)I
 
     const p1, 0x84c0
 
