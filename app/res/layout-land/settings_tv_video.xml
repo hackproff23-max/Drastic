@@ -32,6 +32,11 @@
             <TextView android:id="@id/set_select_filter" android:text="@string/str_set_filter" style="@style/drastic_option_item_choicehdr_text_tv" />
             <TextView android:id="@id/set_selection_filter" style="@style/drastic_option_item_selection_text_tv" />
             <View style="@style/drastic_seperator" />
+            <com.dsemu.drastic.TouchFilter android:tag="fx_global" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:text="Filtro da tela de toque" style="@style/drastic_option_item_choicehdr_text_tv" />
+                <TextView style="@style/drastic_option_item_selection_text_tv" />
+            </com.dsemu.drastic.TouchFilter>
+            <View style="@style/drastic_seperator" />
             <CheckBox android:id="@id/cb_hires" android:text="@string/str_set_hires" style="@style/drastic_checkbox_tv" />
             <View style="@style/drastic_seperator" />
             <CheckBox android:id="@id/cb_gl16bit" android:text="@string/str_set_gl16bit" style="@style/drastic_checkbox_tv" />

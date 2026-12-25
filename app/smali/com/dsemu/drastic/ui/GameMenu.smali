@@ -1026,8 +1026,6 @@
     :goto_0
     invoke-virtual {p0, p1}, Landroid/app/Activity;->setContentView(I)V
 
-    invoke-static {p0}, Lcom/dsemu/drastic/Dual;->attach(Landroid/app/Activity;)V
-
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/dsemu/drastic/ui/GameMenu;->k:Z

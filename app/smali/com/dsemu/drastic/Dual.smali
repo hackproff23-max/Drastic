@@ -1,15 +1,13 @@
 .class public Lcom/dsemu/drastic/Dual;
 .super Ljava/lang/Object;
 
-.implements Landroid/view/View$OnClickListener;
-.implements Landroid/content/DialogInterface$OnClickListener;
 
 .field private static ctx:Landroid/content/Context;
 .field private static volatile touch:Ljava/lang/String;
 .field private static volatile loaded:Ljava/lang/String;
 .field private static game:Ljava/lang/Object;
 .field private static key:Ljava/lang/String;
-.field private static read:Z
+.field private static volatile read:Z
 .field private static external:Z
 .field private static a:I
 .field private static b:I
@@ -20,15 +18,6 @@
 .field private static w:I
 .field private static h:I
 
-.field private activity:Landroid/app/Activity;
-.field private items:[Ljava/lang/String;
-
-.method private constructor <init>(Landroid/app/Activity;)V
-    .locals 0
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-    iput-object p1, p0, Lcom/dsemu/drastic/Dual;->activity:Landroid/app/Activity;
-    return-void
-.end method
 
 .method public static init(Landroid/content/Context;)V
     .locals 0
@@ -69,10 +58,19 @@
     sput-object v1, Lcom/dsemu/drastic/Dual;->key:Ljava/lang/String;
     invoke-static {}, Lcom/dsemu/drastic/Dual;->prefs()Landroid/content/SharedPreferences;
     move-result-object v2
-    const/4 v3, 0x0
+    const-string v0, "__global"
+    const-string v3, ""
+    invoke-interface {v2, v0, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
     invoke-interface {v2, v1, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v2
+    invoke-virtual {v2}, Ljava/lang/String;->length()I
+    move-result v3
+    if-nez v3, :named
+    const/4 v2, 0x0
+    :named
     sput-object v2, Lcom/dsemu/drastic/Dual;->touch:Ljava/lang/String;
+    const/4 v3, 0x0
     sput-object v3, Lcom/dsemu/drastic/Dual;->loaded:Ljava/lang/String;
     return-void
 .end method
@@ -205,111 +203,39 @@
     return-void
 .end method
 
-.method public static attach(Landroid/app/Activity;)V
+# valor mostrado nas configuracoes ("" = igual a tela normal)
+.method public static current(Z)Ljava/lang/String;
     .locals 4
-    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-    move-result-object v0
-    const-string v1, "game_menu_root"
-    const-string v2, "id"
-    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
-    move-result-object v3
-    invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-    move-result v0
-    invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
-    move-result-object v0
-    instance-of v1, v0, Landroid/widget/LinearLayout;
-    if-eqz v1, :end
-    check-cast v0, Landroid/widget/LinearLayout;
-    new-instance v1, Landroid/widget/Button;
-    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
-    const-string v2, "Shader da tela de toque"
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    new-instance v2, Lcom/dsemu/drastic/Dual;
-    invoke-direct {v2, p0}, Lcom/dsemu/drastic/Dual;-><init>(Landroid/app/Activity;)V
-    invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-    const/4 v2, 0x1
-    invoke-virtual {v0, v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;I)V
-    :end
-    return-void
-.end method
-
-.method public onClick(Landroid/view/View;)V
-    .locals 7
-    new-instance v0, Ljava/util/ArrayList;
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    new-instance v1, Ljava/io/File;
-    sget-object v2, Lcom/dsemu/drastic/filesystem/DraSticPathCache;->SYS_PREFIX:Ljava/lang/String;
-    const-string v3, "shaders"
-    invoke-direct {v1, v2, v3}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
-    invoke-virtual {v1}, Ljava/io/File;->list()[Ljava/lang/String;
-    move-result-object v1
-    if-eqz v1, :done
-    invoke-static {v1}, Ljava/util/Arrays;->sort([Ljava/lang/Object;)V
-    array-length v2, v1
-    const/4 v3, 0x0
-
-    :loop
-    if-ge v3, v2, :done
-    aget-object v4, v1, v3
-    const-string v5, ".dfx"
-    invoke-virtual {v4, v5}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-    move-result v5
-    if-eqz v5, :next
-    invoke-virtual {v4}, Ljava/lang/String;->length()I
-    move-result v5
-    add-int/lit8 v5, v5, -0x4
-    const/4 v6, 0x0
-    invoke-virtual {v4, v6, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-    move-result-object v4
-    invoke-virtual {v0, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    :next
-    add-int/lit8 v3, v3, 0x1
-    goto :loop
-
-    :done
-    const/4 v1, 0x0
-    const-string v2, "Igual \u00e0 tela normal"
-    invoke-virtual {v0, v1, v2}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
-    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
-    move-result v1
-    new-array v1, v1, [Ljava/lang/String;
-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
-    iput-object v1, p0, Lcom/dsemu/drastic/Dual;->items:[Ljava/lang/String;
-
-    new-instance v0, Landroid/app/AlertDialog$Builder;
-    iget-object v2, p0, Lcom/dsemu/drastic/Dual;->activity:Landroid/app/Activity;
-    invoke-direct {v0, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-    const-string v2, "Shader da tela de toque"
-    invoke-virtual {v0, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-    invoke-virtual {v0, v1, p0}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
-    return-void
-.end method
-
-.method public onClick(Landroid/content/DialogInterface;I)V
-    .locals 4
+    const/4 v0, 0x0
+    sput-boolean v0, Lcom/dsemu/drastic/Dual;->read:Z
     invoke-static {}, Lcom/dsemu/drastic/Dual;->refresh()V
     invoke-static {}, Lcom/dsemu/drastic/Dual;->prefs()Landroid/content/SharedPreferences;
     move-result-object v0
-    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-    move-result-object v0
-    sget-object v1, Lcom/dsemu/drastic/Dual;->key:Ljava/lang/String;
-    if-nez p2, :set
-    invoke-interface {v0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    const-string v1, "__global"
+    const-string v2, ""
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    if-eqz p0, :done
+    sget-object v3, Lcom/dsemu/drastic/Dual;->key:Ljava/lang/String;
+    invoke-interface {v0, v3, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    :done
+    return-object v1
+.end method
+
+.method public static save(ZLjava/lang/String;)V
+    .locals 3
+    const-string v0, "__global"
+    if-eqz p0, :go
+    sget-object v0, Lcom/dsemu/drastic/Dual;->key:Ljava/lang/String;
+    :go
+    invoke-static {}, Lcom/dsemu/drastic/Dual;->prefs()Landroid/content/SharedPreferences;
+    move-result-object v1
+    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    move-result-object v1
+    invoke-interface {v1, v0, p1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->apply()V
     const/4 v2, 0x0
-    goto :save
-
-    :set
-    iget-object v2, p0, Lcom/dsemu/drastic/Dual;->items:[Ljava/lang/String;
-    aget-object v2, v2, p2
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
-
-    :save
-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
-    sput-object v2, Lcom/dsemu/drastic/Dual;->touch:Ljava/lang/String;
-    const/4 v3, 0x0
-    sput-object v3, Lcom/dsemu/drastic/Dual;->loaded:Ljava/lang/String;
+    sput-boolean v2, Lcom/dsemu/drastic/Dual;->read:Z
     return-void
 .end method

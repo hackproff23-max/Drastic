@@ -27,6 +27,11 @@
             <TextView android:id="@id/set_select_filter_game" android:tag="per_game" android:text="@string/str_set_filter" style="@style/drastic_option_item_choicehdr_text" />
             <TextView android:id="@id/set_selection_filter_game" android:tag="per_game" style="@style/drastic_option_item_selection_text" />
             <View style="@style/drastic_seperator" />
+            <com.dsemu.drastic.TouchFilter android:tag="fx_game" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:text="Filtro da tela de toque" style="@style/drastic_option_item_choicehdr_text" />
+                <TextView style="@style/drastic_option_item_selection_text" />
+            </com.dsemu.drastic.TouchFilter>
+            <View style="@style/drastic_seperator" />
             <CheckBox android:id="@id/cb_hires_game" android:tag="per_game" android:text="@string/str_set_hires" style="@style/drastic_checkbox" />
             <View style="@style/drastic_seperator" />
             <CheckBox android:id="@id/cb_gl16bit_game" android:tag="per_game" android:text="@string/str_set_gl16bit" style="@style/drastic_checkbox" />
