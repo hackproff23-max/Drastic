@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_pressed="true" android:drawable="@drawable/btn_newgame_1" />
-    <item android:drawable="@drawable/btn_newgame_0" />
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true"><shape><gradient android:angle="270" android:startColor="#ff1aa3e0" android:endColor="#ff055a8c"/><stroke android:width="2dp" android:color="#ff35c8ff"/><corners android:radius="8dp"/></shape></item>
+    <item android:state_focused="true"><shape><gradient android:angle="270" android:startColor="#ff1aa3e0" android:endColor="#ff055a8c"/><stroke android:width="2dp" android:color="#ff35c8ff"/><corners android:radius="8dp"/></shape></item>
+    <item><shape><gradient android:angle="270" android:startColor="#ffeceef2" android:endColor="#ffcdd0d8"/><stroke android:width="2dp" android:color="#ffa9adb7"/><corners android:radius="8dp"/></shape></item>
 </selector>
