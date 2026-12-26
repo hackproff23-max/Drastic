@@ -15,6 +15,7 @@
 .field private static volatile hires:Ljava/lang/String;
 .field private static split:Z
 .field private static dv:I
+.field private static why:Ljava/lang/String;
 .field private static e1:I
 .field private static e2:I
 .field private static sw:I
@@ -321,7 +322,7 @@
 
 # copia da shader que le a imagem na resolucao original; null se nao der para adaptar
 .method private static variant(Ljava/lang/String;)Ljava/lang/String;
-    .locals 9
+    .locals 11
     const/4 v0, 0x0
     :try_start
     invoke-static {p0}, Lcom/dsemu/drastic/Dual;->read(Ljava/lang/String;)Ljava/lang/String;
@@ -334,10 +335,10 @@
     move-result-object v2
     invoke-virtual {v2}, Ljava/util/regex/Matcher;->find()Z
     move-result v3
-    if-eqz v3, :fail
+    if-eqz v3, :f_sampler
     invoke-virtual {v2}, Ljava/util/regex/Matcher;->find()Z
     move-result v3
-    if-nez v3, :fail
+    if-nez v3, :f_sampler
 
     const-string v2, "(?m)^\\s*sampler:\\s*(\\w+)\\s*=\\s*0"
     invoke-static {v1, v2}, Lcom/dsemu/drastic/Dual;->find(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -348,7 +349,7 @@
     const/16 v4, 0x2f
     invoke-virtual {v3, v4}, Ljava/lang/String;->indexOf(I)I
     move-result v5
-    if-gez v5, :fail
+    if-gez v5, :f_pasta
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->lastIndexOf(I)I
     move-result v4
@@ -380,7 +381,7 @@
     move-result-object v6
     invoke-virtual {v6, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v5
-    if-nez v5, :fail
+    if-nez v5, :f_leitura
 
     const-string v5, "\\bu_texture_size\\b(?!\\s*;)"
     const-string v7, "(u_texture_size*vec4(2.0,2.0,0.5,0.5))"
@@ -394,22 +395,79 @@
     const-string v5, "nat_"
     invoke-virtual {v5, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v5
-    invoke-virtual {v4, v5}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {}, Lcom/dsemu/drastic/Dual;->cache()Ljava/lang/String;
+    move-result-object v10
+    invoke-virtual {v10, v5}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v7
     invoke-static {v7, v6}, Lcom/dsemu/drastic/Dual;->write(Ljava/lang/String;Ljava/lang/String;)V
     const-string v2, "(?m)^(\\s*shader\\s*=\\s*)"
     const-string v3, "$1nat_"
     invoke-virtual {v1, v2, v3}, Ljava/lang/String;->replaceFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v1
-    const-string v2, ".nat"
-    invoke-virtual {p0, v2}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    # copia as outras etapas (ex.: linear.dsd) para a mesma pasta
+    const-string v2, "(?m)^\\s*shader\\s*=\\s*(.*\\S)"
+    invoke-static {v2}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+    move-result-object v2
+    invoke-virtual {v2, v1}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    move-result-object v9
+    invoke-virtual {v9}, Ljava/util/regex/Matcher;->find()Z
+    :outras
+    invoke-virtual {v9}, Ljava/util/regex/Matcher;->find()Z
+    move-result v2
+    if-eqz v2, :salvar
+    const/4 v2, 0x1
+    invoke-virtual {v9, v2}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    move-result-object v3
+    invoke-virtual {v4, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v5
+    invoke-static {v5}, Lcom/dsemu/drastic/Dual;->read(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v5
+    invoke-virtual {v10, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
+    invoke-static {v3, v5}, Lcom/dsemu/drastic/Dual;->write(Ljava/lang/String;Ljava/lang/String;)V
+    goto :outras
+
+    :salvar
+    const-string v2, "nativa.nat"
+    invoke-virtual {v10, v2}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v2
     invoke-static {v2, v1}, Lcom/dsemu/drastic/Dual;->write(Ljava/lang/String;Ljava/lang/String;)V
+    const-string v1, ""
+    sput-object v1, Lcom/dsemu/drastic/Dual;->why:Ljava/lang/String;
     :try_end
-    .catch Ljava/lang/Exception; {:try_start .. :try_end} :fail
+    .catch Ljava/lang/Exception; {:try_start .. :try_end} :erro
     return-object v2
 
+    :erro
+    move-exception v1
+    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object v1
+    goto :fail
+
+    :f_sampler
+    const-string v1, "sampler"
+    goto :fail
+    :f_pasta
+    const-string v1, "shader em subpasta"
+    goto :fail
+    :f_leitura
+    const-string v1, "sem leitura de textura"
+
     :fail
+    sput-object v1, Lcom/dsemu/drastic/Dual;->why:Ljava/lang/String;
+    return-object v0
+.end method
+
+.method private static cache()Ljava/lang/String;
+    .locals 2
+    sget-object v0, Lcom/dsemu/drastic/Dual;->ctx:Landroid/content/Context;
+    invoke-virtual {v0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
+    move-result-object v0
+    invoke-virtual {v0}, Ljava/io/File;->getPath()Ljava/lang/String;
+    move-result-object v0
+    const-string v1, "/"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
     return-object v0
 .end method
 
@@ -602,6 +660,10 @@
     const-string v1, " ext="
     sget-boolean v2, Lcom/dsemu/drastic/Dual;->external:Z
     invoke-static {v0, v1, v2}, Lcom/dsemu/drastic/Dual;->add(Ljava/lang/StringBuilder;Ljava/lang/String;I)V
+    sget-object v1, Lcom/dsemu/drastic/Dual;->why:Ljava/lang/String;
+    if-eqz v1, :sem
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :sem
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     move-result-object v0
     return-object v0
