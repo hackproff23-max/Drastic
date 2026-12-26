@@ -265,40 +265,83 @@
 .end method
 
 .method private static read(Ljava/lang/String;)Ljava/lang/String;
+    .locals 6
+    .annotation system Ldalvik/annotation/Throws;
+        value = { Ljava/io/IOException; }
+    .end annotation
+
+    const-string v0, "r"
+    invoke-static {p0, v0}, Lcom/dsemu/drastic/filesystem/DraSticPathCache;->open(Ljava/lang/String;Ljava/lang/String;)Lcom/dsemu/drastic/filesystem/NativePathHandle;
+    move-result-object v0
+
+    iget v1, v0, Lcom/dsemu/drastic/filesystem/NativePathHandle;->fileFd:I
+    if-ltz v1, :por_caminho
+    invoke-static {v1}, Landroid/os/ParcelFileDescriptor;->adoptFd(I)Landroid/os/ParcelFileDescriptor;
+    move-result-object v1
+    new-instance v2, Landroid/os/ParcelFileDescriptor$AutoCloseInputStream;
+    invoke-direct {v2, v1}, Landroid/os/ParcelFileDescriptor$AutoCloseInputStream;-><init>(Landroid/os/ParcelFileDescriptor;)V
+    goto :ler
+
+    :por_caminho
+    iget-object v1, v0, Lcom/dsemu/drastic/filesystem/NativePathHandle;->filePath:Ljava/lang/String;
+    new-instance v2, Ljava/io/FileInputStream;
+    invoke-direct {v2, v1}, Ljava/io/FileInputStream;-><init>(Ljava/lang/String;)V
+
+    :ler
+    new-instance v3, Ljava/io/ByteArrayOutputStream;
+    invoke-direct {v3}, Ljava/io/ByteArrayOutputStream;-><init>()V
+    const/16 v4, 0x1000
+    new-array v4, v4, [B
+
+    :mais
+    invoke-virtual {v2, v4}, Ljava/io/InputStream;->read([B)I
+    move-result v5
+    if-lez v5, :fim
+    const/4 v0, 0x0
+    invoke-virtual {v3, v4, v0, v5}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+    goto :mais
+
+    :fim
+    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+    const-string v0, "ISO-8859-1"
+    invoke-virtual {v3, v0}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method private static write(Ljava/lang/String;Ljava/lang/String;)V
     .locals 5
     .annotation system Ldalvik/annotation/Throws;
         value = { Ljava/io/IOException; }
     .end annotation
-    new-instance v0, Ljava/io/File;
-    invoke-direct {v0, p0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
-    invoke-virtual {v0}, Ljava/io/File;->length()J
-    move-result-wide v1
-    long-to-int v1, v1
-    new-array v1, v1, [B
-    new-instance v2, Ljava/io/DataInputStream;
-    new-instance v3, Ljava/io/FileInputStream;
-    invoke-direct {v3, v0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
-    invoke-direct {v2, v3}, Ljava/io/DataInputStream;-><init>(Ljava/io/InputStream;)V
-    invoke-virtual {v2, v1}, Ljava/io/DataInputStream;->readFully([B)V
-    invoke-virtual {v2}, Ljava/io/DataInputStream;->close()V
-    new-instance v3, Ljava/lang/String;
-    const-string v4, "ISO-8859-1"
-    invoke-direct {v3, v1, v4}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
-    return-object v3
-.end method
 
-.method private static write(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 2
-    .annotation system Ldalvik/annotation/Throws;
-        value = { Ljava/io/IOException; }
-    .end annotation
-    new-instance v0, Ljava/io/FileOutputStream;
-    invoke-direct {v0, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/lang/String;)V
+    const-string v0, "w"
+    invoke-static {p0, v0}, Lcom/dsemu/drastic/filesystem/DraSticPathCache;->open(Ljava/lang/String;Ljava/lang/String;)Lcom/dsemu/drastic/filesystem/NativePathHandle;
+    move-result-object v0
+
+    iget v1, v0, Lcom/dsemu/drastic/filesystem/NativePathHandle;->fileFd:I
+    if-ltz v1, :por_caminho
+    invoke-static {v1}, Landroid/os/ParcelFileDescriptor;->adoptFd(I)Landroid/os/ParcelFileDescriptor;
+    move-result-object v1
+    new-instance v2, Landroid/os/ParcelFileDescriptor$AutoCloseOutputStream;
+    invoke-direct {v2, v1}, Landroid/os/ParcelFileDescriptor$AutoCloseOutputStream;-><init>(Landroid/os/ParcelFileDescriptor;)V
+    goto :gravar
+
+    :por_caminho
+    iget-object v1, v0, Lcom/dsemu/drastic/filesystem/NativePathHandle;->filePath:Ljava/lang/String;
+    new-instance v2, Ljava/io/FileOutputStream;
+    invoke-direct {v2, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/lang/String;)V
+
+    :gravar
+    invoke-virtual {v2}, Ljava/io/FileOutputStream;->getChannel()Ljava/nio/channels/FileChannel;
+    move-result-object v1
+    const-wide/16 v3, 0x0
+    invoke-virtual {v1, v3, v4}, Ljava/nio/channels/FileChannel;->truncate(J)Ljava/nio/channels/FileChannel;
     const-string v1, "ISO-8859-1"
     invoke-virtual {p1, v1}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
     move-result-object v1
-    invoke-virtual {v0, v1}, Ljava/io/FileOutputStream;->write([B)V
-    invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
+    invoke-virtual {v2, v1}, Ljava/io/FileOutputStream;->write([B)V
+    invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
     return-void
 .end method
 
@@ -395,41 +438,15 @@
     const-string v5, "nat_"
     invoke-virtual {v5, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v5
-    invoke-static {}, Lcom/dsemu/drastic/Dual;->cache()Ljava/lang/String;
-    move-result-object v10
-    invoke-virtual {v10, v5}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v4, v5}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v7
     invoke-static {v7, v6}, Lcom/dsemu/drastic/Dual;->write(Ljava/lang/String;Ljava/lang/String;)V
     const-string v2, "(?m)^(\\s*shader\\s*=\\s*)"
     const-string v3, "$1nat_"
     invoke-virtual {v1, v2, v3}, Ljava/lang/String;->replaceFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v1
-    # copia as outras etapas (ex.: linear.dsd) para a mesma pasta
-    const-string v2, "(?m)^\\s*shader\\s*=\\s*(.*\\S)"
-    invoke-static {v2}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-    move-result-object v2
-    invoke-virtual {v2, v1}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-    move-result-object v9
-    invoke-virtual {v9}, Ljava/util/regex/Matcher;->find()Z
-    :outras
-    invoke-virtual {v9}, Ljava/util/regex/Matcher;->find()Z
-    move-result v2
-    if-eqz v2, :salvar
-    const/4 v2, 0x1
-    invoke-virtual {v9, v2}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-    move-result-object v3
-    invoke-virtual {v4, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
-    move-result-object v5
-    invoke-static {v5}, Lcom/dsemu/drastic/Dual;->read(Ljava/lang/String;)Ljava/lang/String;
-    move-result-object v5
-    invoke-virtual {v10, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
-    move-result-object v3
-    invoke-static {v3, v5}, Lcom/dsemu/drastic/Dual;->write(Ljava/lang/String;Ljava/lang/String;)V
-    goto :outras
-
-    :salvar
-    const-string v2, "nativa.nat"
-    invoke-virtual {v10, v2}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    const-string v2, ".nat"
+    invoke-virtual {p0, v2}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v2
     invoke-static {v2, v1}, Lcom/dsemu/drastic/Dual;->write(Ljava/lang/String;Ljava/lang/String;)V
     const-string v1, ""
@@ -457,6 +474,7 @@
     sput-object v1, Lcom/dsemu/drastic/Dual;->why:Ljava/lang/String;
     return-object v0
 .end method
+
 
 .method private static cache()Ljava/lang/String;
     .locals 2
