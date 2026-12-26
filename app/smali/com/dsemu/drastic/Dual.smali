@@ -11,6 +11,9 @@
 .field private static external:Z
 .field private static a:I
 .field private static b:I
+.field private static normal:Ljava/lang/String;
+.field private static volatile hires:Ljava/lang/String;
+.field private static split:Z
 .field private static sw:I
 .field private static sh:I
 .field private static x:I
@@ -70,6 +73,10 @@
     const/4 v2, 0x0
     :named
     sput-object v2, Lcom/dsemu/drastic/Dual;->touch:Ljava/lang/String;
+    const/4 v3, 0x1
+    invoke-static {v3}, Lcom/dsemu/drastic/Dual;->readHires(Z)Ljava/lang/String;
+    move-result-object v2
+    sput-object v2, Lcom/dsemu/drastic/Dual;->hires:Ljava/lang/String;
     const/4 v3, 0x0
     sput-object v3, Lcom/dsemu/drastic/Dual;->loaded:Ljava/lang/String;
     return-void
@@ -77,6 +84,7 @@
 
 .method public static load(Ljava/lang/String;II)I
     .locals 1
+    sput-object p0, Lcom/dsemu/drastic/Dual;->normal:Ljava/lang/String;
     sput p1, Lcom/dsemu/drastic/Dual;->a:I
     sput p2, Lcom/dsemu/drastic/Dual;->b:I
     const/4 v0, 0x0
@@ -109,8 +117,8 @@
     return v0
 .end method
 
-.method private static reload(Ljava/lang/String;)V
-    .locals 8
+.method private static path(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
     new-instance v0, Ljava/lang/StringBuilder;
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
     sget-object v1, Lcom/dsemu/drastic/filesystem/DraSticPathCache;->SYS_PREFIX:Ljava/lang/String;
@@ -122,9 +130,117 @@
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     move-result-object v0
-    sget v1, Lcom/dsemu/drastic/Dual;->a:I
-    sget v2, Lcom/dsemu/drastic/Dual;->b:I
-    invoke-static {v0, v1, v2}, Lcom/dsemu/drastic/DraSticJNI;->extfxLoad(Ljava/lang/String;II)I
+    return-object v0
+.end method
+
+# (re)carrega as duas shaders quando algo muda; true = desenhar cada tela separada
+.method private static apply()Z
+    .locals 10
+    sget-object v0, Lcom/dsemu/drastic/Dual;->normal:Ljava/lang/String;
+    if-nez v0, :start
+    const/4 v0, 0x0
+    return v0
+
+    :start
+    # v1 = tela a reduzir: 0 normal, 1 toque, -1 nenhuma
+    const/4 v1, -0x1
+    sget v2, Lcom/dsemu/drastic/Dual;->sw:I
+    const/16 v3, 0x100
+    if-le v2, v3, :key
+    sget-object v2, Lcom/dsemu/drastic/Dual;->hires:Ljava/lang/String;
+    const-string v3, "normal"
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :check_touch
+    const/4 v1, 0x1
+    goto :key
+    :check_touch
+    const-string v3, "toque"
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :key
+    const/4 v1, 0x0
+
+    :key
+    sget-object v2, Lcom/dsemu/drastic/Dual;->touch:Ljava/lang/String;
+    new-instance v3, Ljava/lang/StringBuilder;
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v3
+    sget-object v4, Lcom/dsemu/drastic/Dual;->loaded:Ljava/lang/String;
+    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v4
+    if-eqz v4, :reload
+    sget-boolean v0, Lcom/dsemu/drastic/Dual;->split:Z
+    return v0
+
+    :reload
+    # v4 = arquivo da tela normal, v5 = arquivo da tela de toque
+    move-object v4, v0
+    move-object v5, v0
+    if-eqz v2, :paths
+    invoke-static {v2}, Lcom/dsemu/drastic/Dual;->path(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v5
+
+    :paths
+    move-object v6, v5
+    sget v7, Lcom/dsemu/drastic/Dual;->a:I
+    sget v8, Lcom/dsemu/drastic/Dual;->b:I
+    if-nez v1, :not_normal
+    invoke-static {v4}, Lcom/dsemu/drastic/Dual;->variant(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v9
+    if-eqz v9, :not_normal
+    move-object v4, v9
+    :not_normal
+    const/4 v9, 0x1
+    if-ne v1, v9, :load_fx
+    invoke-static {v5}, Lcom/dsemu/drastic/Dual;->variant(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v9
+    if-eqz v9, :load_fx
+    move-object v5, v9
+
+    :load_fx
+    invoke-static {v4, v7, v8}, Lcom/dsemu/drastic/DraSticJNI;->fxLoad(Ljava/lang/String;II)I
+    move-result v9
+    if-eqz v9, :fx_ok
+    invoke-static {v0, v7, v8}, Lcom/dsemu/drastic/DraSticJNI;->fxLoad(Ljava/lang/String;II)I
+    :fx_ok
+    invoke-static {}, Lcom/dsemu/drastic/Dual;->setupFx()V
+
+    const/4 v9, 0x0
+    if-nez v2, :yes
+    if-ltz v1, :done
+    :yes
+    const/4 v9, 0x1
+    invoke-static {v5, v7, v8}, Lcom/dsemu/drastic/DraSticJNI;->extfxLoad(Ljava/lang/String;II)I
+    move-result v4
+    if-eqz v4, :ext_ok
+    invoke-static {v6, v7, v8}, Lcom/dsemu/drastic/DraSticJNI;->extfxLoad(Ljava/lang/String;II)I
+    :ext_ok
+    invoke-static {}, Lcom/dsemu/drastic/Dual;->setupExt()V
+
+    :done
+    sput-boolean v9, Lcom/dsemu/drastic/Dual;->split:Z
+    sput-object v3, Lcom/dsemu/drastic/Dual;->loaded:Ljava/lang/String;
+    return v9
+.end method
+
+.method private static setupFx()V
+    .locals 6
+    sget v0, Lcom/dsemu/drastic/Dual;->sw:I
+    sget v1, Lcom/dsemu/drastic/Dual;->sh:I
+    sget v2, Lcom/dsemu/drastic/Dual;->x:I
+    sget v3, Lcom/dsemu/drastic/Dual;->y:I
+    sget v4, Lcom/dsemu/drastic/Dual;->w:I
+    sget v5, Lcom/dsemu/drastic/Dual;->h:I
+    invoke-static/range {v0 .. v5}, Lcom/dsemu/drastic/DraSticJNI;->fxSetup(IIIIII)V
+    return-void
+.end method
+
+.method private static setupExt()V
+    .locals 6
     sget v0, Lcom/dsemu/drastic/Dual;->sw:I
     sget v1, Lcom/dsemu/drastic/Dual;->sh:I
     sget v2, Lcom/dsemu/drastic/Dual;->x:I
@@ -135,22 +251,216 @@
     return-void
 .end method
 
+.method private static read(Ljava/lang/String;)Ljava/lang/String;
+    .locals 5
+    .annotation system Ldalvik/annotation/Throws;
+        value = { Ljava/io/IOException; }
+    .end annotation
+    new-instance v0, Ljava/io/File;
+    invoke-direct {v0, p0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+    invoke-virtual {v0}, Ljava/io/File;->length()J
+    move-result-wide v1
+    long-to-int v1, v1
+    new-array v1, v1, [B
+    new-instance v2, Ljava/io/DataInputStream;
+    new-instance v3, Ljava/io/FileInputStream;
+    invoke-direct {v3, v0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+    invoke-direct {v2, v3}, Ljava/io/DataInputStream;-><init>(Ljava/io/InputStream;)V
+    invoke-virtual {v2, v1}, Ljava/io/DataInputStream;->readFully([B)V
+    invoke-virtual {v2}, Ljava/io/DataInputStream;->close()V
+    new-instance v3, Ljava/lang/String;
+    const-string v4, "ISO-8859-1"
+    invoke-direct {v3, v1, v4}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
+    return-object v3
+.end method
+
+.method private static write(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = { Ljava/io/IOException; }
+    .end annotation
+    new-instance v0, Ljava/io/FileOutputStream;
+    invoke-direct {v0, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/lang/String;)V
+    const-string v1, "ISO-8859-1"
+    invoke-virtual {p1, v1}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
+    move-result-object v1
+    invoke-virtual {v0, v1}, Ljava/io/FileOutputStream;->write([B)V
+    invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
+    return-void
+.end method
+
+.method private static find(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+    invoke-static {p1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+    move-result-object v0
+    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    move-result-object v0
+    invoke-virtual {v0}, Ljava/util/regex/Matcher;->find()Z
+    move-result v1
+    if-eqz v1, :none
+    const/4 v1, 0x1
+    invoke-virtual {v0, v1}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+    :none
+    const/4 v0, 0x0
+    return-object v0
+.end method
+
+# copia da shader que le a imagem na resolucao original; null se nao der para adaptar
+.method private static variant(Ljava/lang/String;)Ljava/lang/String;
+    .locals 9
+    const/4 v0, 0x0
+    :try_start
+    invoke-static {p0}, Lcom/dsemu/drastic/Dual;->read(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+
+    const-string v2, "(?m)^\\s*sampler:\\s*\\w+\\s*=\\s*0\\s*$"
+    invoke-static {v2}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+    move-result-object v2
+    invoke-virtual {v2, v1}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    move-result-object v2
+    invoke-virtual {v2}, Ljava/util/regex/Matcher;->find()Z
+    move-result v3
+    if-eqz v3, :fail
+    invoke-virtual {v2}, Ljava/util/regex/Matcher;->find()Z
+    move-result v3
+    if-nez v3, :fail
+
+    const-string v2, "(?m)^\\s*sampler:\\s*(\\w+)\\s*=\\s*0"
+    invoke-static {v1, v2}, Lcom/dsemu/drastic/Dual;->find(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v2
+    const-string v3, "(?m)^\\s*shader\\s*=\\s*(\\S+)"
+    invoke-static {v1, v3}, Lcom/dsemu/drastic/Dual;->find(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
+    const/16 v4, 0x2f
+    invoke-virtual {v3, v4}, Ljava/lang/String;->indexOf(I)I
+    move-result v5
+    if-gez v5, :fail
+
+    invoke-virtual {p0, v4}, Ljava/lang/String;->lastIndexOf(I)I
+    move-result v4
+    add-int/lit8 v4, v4, 0x1
+    const/4 v5, 0x0
+    invoke-virtual {p0, v5, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    move-result-object v4
+    invoke-virtual {v4, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v5
+    invoke-static {v5}, Lcom/dsemu/drastic/Dual;->read(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v5
+
+    new-instance v6, Ljava/lang/StringBuilder;
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v7, "texture2D\\s*\\(\\s*"
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v7, "\\s*,"
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v6
+    const-string v7, "dsTex("
+    invoke-virtual {v7, v2}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v7
+    const-string v8, ","
+    invoke-virtual {v7, v8}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v7
+    invoke-virtual {v5, v6, v7}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v6
+    invoke-virtual {v6, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v5
+    if-nez v5, :fail
+
+    const-string v5, "\\bu_texture_size\\b(?!\\s*;)"
+    const-string v7, "(u_texture_size*vec4(2.0,2.0,0.5,0.5))"
+    invoke-virtual {v6, v5, v7}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v6
+    const-string v5, "<fragment>"
+    const-string v7, "<fragment>\n#define dsTex(s,c) texture2D(s,(floor((c)*vec2(256.0,192.0))+0.25)/vec2(256.0,192.0))\n"
+    invoke-virtual {v6, v5, v7}, Ljava/lang/String;->replaceFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v6
+
+    const-string v5, "nat_"
+    invoke-virtual {v5, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v5
+    invoke-virtual {v4, v5}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v7
+    invoke-static {v7, v6}, Lcom/dsemu/drastic/Dual;->write(Ljava/lang/String;Ljava/lang/String;)V
+    const-string v2, "(?m)^(\\s*shader\\s*=\\s*)"
+    const-string v3, "$1nat_"
+    invoke-virtual {v1, v2, v3}, Ljava/lang/String;->replaceFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    const-string v2, ".nat"
+    invoke-virtual {p0, v2}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v2
+    invoke-static {v2, v1}, Lcom/dsemu/drastic/Dual;->write(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end
+    .catch Ljava/lang/Exception; {:try_start .. :try_end} :fail
+    return-object v2
+
+    :fail
+    return-object v0
+.end method
+
+# "", "normal" ou "toque"
+.method private static readHires(Z)Ljava/lang/String;
+    .locals 4
+    invoke-static {}, Lcom/dsemu/drastic/Dual;->prefs()Landroid/content/SharedPreferences;
+    move-result-object v0
+    const-string v1, "__hires"
+    const-string v2, ""
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    if-eqz p0, :done
+    sget-object v2, Lcom/dsemu/drastic/Dual;->key:Ljava/lang/String;
+    const-string v3, "#hires"
+    invoke-virtual {v2, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v2
+    invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    :done
+    return-object v1
+.end method
+
+.method public static currentHires(Z)Ljava/lang/String;
+    .locals 1
+    const/4 v0, 0x0
+    sput-boolean v0, Lcom/dsemu/drastic/Dual;->read:Z
+    invoke-static {}, Lcom/dsemu/drastic/Dual;->refresh()V
+    invoke-static {p0}, Lcom/dsemu/drastic/Dual;->readHires(Z)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public static saveHires(ZLjava/lang/String;)V
+    .locals 3
+    const-string v0, "__hires"
+    if-eqz p0, :go
+    sget-object v0, Lcom/dsemu/drastic/Dual;->key:Ljava/lang/String;
+    const-string v1, "#hires"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    :go
+    invoke-static {}, Lcom/dsemu/drastic/Dual;->prefs()Landroid/content/SharedPreferences;
+    move-result-object v1
+    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    move-result-object v1
+    invoke-interface {v1, v0, p1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    const/4 v2, 0x0
+    sput-boolean v2, Lcom/dsemu/drastic/Dual;->read:Z
+    return-void
+.end method
+
 # tex1, tex2, first1, first2, offscreen, x1, y1, x2, y2, telasTrocadas
 .method public static render(IIIIIIIIIZ)V
     .locals 12
     invoke-static {}, Lcom/dsemu/drastic/Dual;->refresh()V
-    sget-object v10, Lcom/dsemu/drastic/Dual;->touch:Ljava/lang/String;
     sget-boolean v11, Lcom/dsemu/drastic/Dual;->external:Z
     if-nez v11, :orig
-    if-eqz v10, :orig
-    sget-object v11, Lcom/dsemu/drastic/Dual;->loaded:Ljava/lang/String;
-    invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-static {}, Lcom/dsemu/drastic/Dual;->apply()Z
     move-result v11
-    if-nez v11, :ready
-    invoke-static {v10}, Lcom/dsemu/drastic/Dual;->reload(Ljava/lang/String;)V
-    sput-object v10, Lcom/dsemu/drastic/Dual;->loaded:Ljava/lang/String;
+    if-eqz v11, :orig
 
-    :ready
     if-nez p9, :swapped
 
     move/from16 v0, p0
