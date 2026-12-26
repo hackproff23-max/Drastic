@@ -19,6 +19,8 @@
 
     invoke-super {p0}, Landroid/app/Application;->onCreate()V
 
+    invoke-static {p0}, Lcom/dsemu/drastic/CrashLog;->install(Landroid/content/Context;)V
+
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
