@@ -622,6 +622,161 @@
     return-void
 .end method
 
+.method private static menuPos(Lcom/dsemu/drastic/DraSticActivity;Landroid/widget/RelativeLayout;II)V
+    .locals 6
+
+    iget-object v0, p0, Lcom/dsemu/drastic/DraSticActivity;->k:Landroid/widget/Button;
+    if-eqz v0, :s_k
+    const/16 v5, 855
+    mul-int v1, p2, v5
+    const/16 v5, 1672
+    div-int v1, v1, v5
+    const/16 v5, 138
+    mul-int v2, p3, v5
+    const/16 v5, 941
+    div-int v2, v2, v5
+    const/16 v5, 764
+    mul-int v3, p2, v5
+    const/16 v5, 1672
+    div-int v3, v3, v5
+    const/16 v5, 278
+    mul-int v4, p3, v5
+    const/16 v5, 941
+    div-int v4, v4, v5
+    new-instance v5, Landroid/widget/RelativeLayout$LayoutParams;
+    invoke-direct {v5, v1, v2}, Landroid/widget/RelativeLayout$LayoutParams;-><init>(II)V
+    iput v3, v5, Landroid/widget/RelativeLayout$LayoutParams;->leftMargin:I
+    iput v4, v5, Landroid/widget/RelativeLayout$LayoutParams;->topMargin:I
+    invoke-virtual {v0, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    :s_k
+
+    iget-object v0, p0, Lcom/dsemu/drastic/DraSticActivity;->l:Landroid/widget/Button;
+    if-eqz v0, :s_l
+    const/16 v5, 855
+    mul-int v1, p2, v5
+    const/16 v5, 1672
+    div-int v1, v1, v5
+    const/16 v5, 138
+    mul-int v2, p3, v5
+    const/16 v5, 941
+    div-int v2, v2, v5
+    const/16 v5, 764
+    mul-int v3, p2, v5
+    const/16 v5, 1672
+    div-int v3, v3, v5
+    const/16 v5, 422
+    mul-int v4, p3, v5
+    const/16 v5, 941
+    div-int v4, v4, v5
+    new-instance v5, Landroid/widget/RelativeLayout$LayoutParams;
+    invoke-direct {v5, v1, v2}, Landroid/widget/RelativeLayout$LayoutParams;-><init>(II)V
+    iput v3, v5, Landroid/widget/RelativeLayout$LayoutParams;->leftMargin:I
+    iput v4, v5, Landroid/widget/RelativeLayout$LayoutParams;->topMargin:I
+    invoke-virtual {v0, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    :s_l
+
+    iget-object v0, p0, Lcom/dsemu/drastic/DraSticActivity;->m:Landroid/widget/Button;
+    if-eqz v0, :s_m
+    const/16 v5, 855
+    mul-int v1, p2, v5
+    const/16 v5, 1672
+    div-int v1, v1, v5
+    const/16 v5, 138
+    mul-int v2, p3, v5
+    const/16 v5, 941
+    div-int v2, v2, v5
+    const/16 v5, 764
+    mul-int v3, p2, v5
+    const/16 v5, 1672
+    div-int v3, v3, v5
+    const/16 v5, 566
+    mul-int v4, p3, v5
+    const/16 v5, 941
+    div-int v4, v4, v5
+    new-instance v5, Landroid/widget/RelativeLayout$LayoutParams;
+    invoke-direct {v5, v1, v2}, Landroid/widget/RelativeLayout$LayoutParams;-><init>(II)V
+    iput v3, v5, Landroid/widget/RelativeLayout$LayoutParams;->leftMargin:I
+    iput v4, v5, Landroid/widget/RelativeLayout$LayoutParams;->topMargin:I
+    invoke-virtual {v0, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    :s_m
+
+    iget-object v0, p0, Lcom/dsemu/drastic/DraSticActivity;->n:Landroid/widget/Button;
+    if-eqz v0, :s_n
+    const/16 v5, 855
+    mul-int v1, p2, v5
+    const/16 v5, 1672
+    div-int v1, v1, v5
+    const/16 v5, 138
+    mul-int v2, p3, v5
+    const/16 v5, 941
+    div-int v2, v2, v5
+    const/16 v5, 764
+    mul-int v3, p2, v5
+    const/16 v5, 1672
+    div-int v3, v3, v5
+    const/16 v5, 709
+    mul-int v4, p3, v5
+    const/16 v5, 941
+    div-int v4, v4, v5
+    new-instance v5, Landroid/widget/RelativeLayout$LayoutParams;
+    invoke-direct {v5, v1, v2}, Landroid/widget/RelativeLayout$LayoutParams;-><init>(II)V
+    iput v3, v5, Landroid/widget/RelativeLayout$LayoutParams;->leftMargin:I
+    iput v4, v5, Landroid/widget/RelativeLayout$LayoutParams;->topMargin:I
+    invoke-virtual {v0, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    :s_n
+
+    iget-object v0, p0, Lcom/dsemu/drastic/DraSticActivity;->o:Landroid/widget/Button;
+    if-eqz v0, :s_o
+    const/16 v5, 95
+    mul-int v1, p2, v5
+    const/16 v5, 1672
+    div-int v1, v1, v5
+    const/16 v5, 95
+    mul-int v2, p3, v5
+    const/16 v5, 941
+    div-int v2, v2, v5
+    const/16 v5, 1420
+    mul-int v3, p2, v5
+    const/16 v5, 1672
+    div-int v3, v3, v5
+    const/16 v5, 40
+    mul-int v4, p3, v5
+    const/16 v5, 941
+    div-int v4, v4, v5
+    new-instance v5, Landroid/widget/RelativeLayout$LayoutParams;
+    invoke-direct {v5, v1, v2}, Landroid/widget/RelativeLayout$LayoutParams;-><init>(II)V
+    iput v3, v5, Landroid/widget/RelativeLayout$LayoutParams;->leftMargin:I
+    iput v4, v5, Landroid/widget/RelativeLayout$LayoutParams;->topMargin:I
+    invoke-virtual {v0, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    :s_o
+
+    iget-object v0, p0, Lcom/dsemu/drastic/DraSticActivity;->p:Landroid/widget/Button;
+    if-eqz v0, :s_p
+    const/16 v5, 95
+    mul-int v1, p2, v5
+    const/16 v5, 1672
+    div-int v1, v1, v5
+    const/16 v5, 95
+    mul-int v2, p3, v5
+    const/16 v5, 941
+    div-int v2, v2, v5
+    const/16 v5, 1545
+    mul-int v3, p2, v5
+    const/16 v5, 1672
+    div-int v3, v3, v5
+    const/16 v5, 35
+    mul-int v4, p3, v5
+    const/16 v5, 941
+    div-int v4, v4, v5
+    new-instance v5, Landroid/widget/RelativeLayout$LayoutParams;
+    invoke-direct {v5, v1, v2}, Landroid/widget/RelativeLayout$LayoutParams;-><init>(II)V
+    iput v3, v5, Landroid/widget/RelativeLayout$LayoutParams;->leftMargin:I
+    iput v4, v5, Landroid/widget/RelativeLayout$LayoutParams;->topMargin:I
+    invoke-virtual {v0, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    :s_p
+    return-void
+.end method
+
 .method private S(Landroid/widget/RelativeLayout;IIZ)V
     .locals 17
 
@@ -1052,6 +1207,8 @@
     const/4 v1, -0x1
 
     iput v1, v0, Lcom/dsemu/drastic/DraSticActivity;->z:I
+
+    invoke-static/range {p0 .. p3}, Lcom/dsemu/drastic/DraSticActivity;->menuPos(Lcom/dsemu/drastic/DraSticActivity;Landroid/widget/RelativeLayout;II)V
 
     return-void
 .end method
