@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textSize="16.0sp" android:id="@id/devicetext" android:padding="4.0sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="4.0sp" />
-    <View android:background="#ff555555" android:layout_width="match_parent" android:layout_height="1.0dp" />
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textSize="16.0sp" android:id="@id/devicetext" android:padding="4.0sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="4.0sp" android:textColor="#ff15223a" />
+    <View android:background="#fff4f6f8" android:layout_width="match_parent" android:layout_height="1.0dp" />
 </LinearLayout>

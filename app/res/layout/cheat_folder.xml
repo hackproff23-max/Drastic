@@ -1,12 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#fff4f6f8">
     <LinearLayout android:orientation="horizontal" android:background="@drawable/state_list_bg" android:layout_width="match_parent" android:layout_height="wrap_content">
         <ImageView android:layout_gravity="center_vertical" android:id="@id/iv_expandicon" android:background="@drawable/ic_expand_less_black_18dp" android:layout_width="18.0dp" android:layout_height="18.0dp" android:layout_margin="6.0dp" android:contentDescription="@string/empty" />
         <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
-            <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="#ff000000" android:id="@id/tw_cheatfolder" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1.0dp" android:layout_marginRight="6.0dp" android:text="@string/empty" />
-            <TextView android:textSize="12.0sp" android:textStyle="normal" android:textColor="#ff111111" android:id="@id/tw_cheatfoldernote" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1.0dp" android:layout_marginRight="6.0dp" android:text="@string/empty" />
+            <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="#ff15223a" android:id="@id/tw_cheatfolder" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1.0dp" android:layout_marginRight="6.0dp" android:text="@string/empty" />
+            <TextView android:textSize="12.0sp" android:textStyle="normal" android:textColor="#ff15223a" android:id="@id/tw_cheatfoldernote" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1.0dp" android:layout_marginRight="6.0dp" android:text="@string/empty" />
         </LinearLayout>
     </LinearLayout>
-    <View android:background="#ff666666" android:layout_width="match_parent" android:layout_height="1.0dp" />
+    <View android:background="#fff4f6f8" android:layout_width="match_parent" android:layout_height="1.0dp" />
 </LinearLayout>

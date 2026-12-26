@@ -1,9 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
     <LinearLayout android:orientation="horizontal" android:background="@drawable/state_list_bg" android:paddingTop="4.0dp" android:paddingBottom="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
         <ImageView android:layout_gravity="center_vertical" android:id="@id/iv_cheatenabled" android:background="@drawable/cheat_0" android:layout_width="16.0sp" android:layout_height="16.0sp" android:layout_margin="6.0dp" android:contentDescription="@string/empty" />
-        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/item_big" android:layout_gravity="center_vertical" android:id="@id/tw_cheatname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="6.0dp" android:text="@string/empty" />
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ff15223a" android:layout_gravity="center_vertical" android:id="@id/tw_cheatname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="6.0dp" android:text="@string/empty" />
     </LinearLayout>
-    <View android:background="#ff666666" android:layout_width="match_parent" android:layout_height="1.0dp" />
+    <View android:background="#fff4f6f8" android:layout_width="match_parent" android:layout_height="1.0dp" />
 </LinearLayout>
