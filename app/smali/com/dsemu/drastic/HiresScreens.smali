@@ -57,6 +57,13 @@
     if-eqz v2, :set
     const-string v1, "Tela de toque"
     :set
+    const-string v0, "\n"
+    invoke-virtual {v1, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    invoke-static {}, Lcom/dsemu/drastic/Dual;->info()Ljava/lang/String;
+    move-result-object v0
+    invoke-virtual {v1, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
     const/4 v0, 0x1
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
     move-result-object v0

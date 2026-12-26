@@ -14,6 +14,9 @@
 .field private static normal:Ljava/lang/String;
 .field private static volatile hires:Ljava/lang/String;
 .field private static split:Z
+.field private static dv:I
+.field private static e1:I
+.field private static e2:I
 .field private static sw:I
 .field private static sh:I
 .field private static x:I
@@ -177,6 +180,11 @@
     return v0
 
     :reload
+    const/4 v9, -0x1
+    sput v9, Lcom/dsemu/drastic/Dual;->dv:I
+    const/4 v9, 0x0
+    sput v9, Lcom/dsemu/drastic/Dual;->e1:I
+    sput v9, Lcom/dsemu/drastic/Dual;->e2:I
     # v4 = arquivo da tela normal, v5 = arquivo da tela de toque
     move-object v4, v0
     move-object v5, v0
@@ -191,6 +199,7 @@
     if-nez v1, :not_normal
     invoke-static {v4}, Lcom/dsemu/drastic/Dual;->variant(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v9
+    invoke-static {v9}, Lcom/dsemu/drastic/Dual;->note(Ljava/lang/String;)V
     if-eqz v9, :not_normal
     move-object v4, v9
     :not_normal
@@ -198,12 +207,14 @@
     if-ne v1, v9, :load_fx
     invoke-static {v5}, Lcom/dsemu/drastic/Dual;->variant(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v9
+    invoke-static {v9}, Lcom/dsemu/drastic/Dual;->note(Ljava/lang/String;)V
     if-eqz v9, :load_fx
     move-object v5, v9
 
     :load_fx
     invoke-static {v4, v7, v8}, Lcom/dsemu/drastic/DraSticJNI;->fxLoad(Ljava/lang/String;II)I
     move-result v9
+    sput v9, Lcom/dsemu/drastic/Dual;->e1:I
     if-eqz v9, :fx_ok
     invoke-static {v0, v7, v8}, Lcom/dsemu/drastic/DraSticJNI;->fxLoad(Ljava/lang/String;II)I
     :fx_ok
@@ -216,6 +227,7 @@
     const/4 v9, 0x1
     invoke-static {v5, v7, v8}, Lcom/dsemu/drastic/DraSticJNI;->extfxLoad(Ljava/lang/String;II)I
     move-result v4
+    sput v4, Lcom/dsemu/drastic/Dual;->e2:I
     if-eqz v4, :ext_ok
     invoke-static {v6, v7, v8}, Lcom/dsemu/drastic/DraSticJNI;->extfxLoad(Ljava/lang/String;II)I
     :ext_ok
@@ -548,4 +560,49 @@
     const/4 v2, 0x0
     sput-boolean v2, Lcom/dsemu/drastic/Dual;->read:Z
     return-void
+.end method
+
+.method private static note(Ljava/lang/String;)V
+    .locals 1
+    const/4 v0, 0x0
+    if-eqz p0, :set
+    const/4 v0, 0x1
+    :set
+    sput v0, Lcom/dsemu/drastic/Dual;->dv:I
+    return-void
+.end method
+
+.method private static add(Ljava/lang/StringBuilder;Ljava/lang/String;I)V
+    .locals 0
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    return-void
+.end method
+
+# res: largura usada; adapt: 1 sim, 0 falhou, -1 nao tentou; erro: carga da shader
+.method public static info()Ljava/lang/String;
+    .locals 3
+    new-instance v0, Ljava/lang/StringBuilder;
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v1, "res="
+    sget v2, Lcom/dsemu/drastic/Dual;->sw:I
+    invoke-static {v0, v1, v2}, Lcom/dsemu/drastic/Dual;->add(Ljava/lang/StringBuilder;Ljava/lang/String;I)V
+    const-string v1, " adapt="
+    sget v2, Lcom/dsemu/drastic/Dual;->dv:I
+    invoke-static {v0, v1, v2}, Lcom/dsemu/drastic/Dual;->add(Ljava/lang/StringBuilder;Ljava/lang/String;I)V
+    const-string v1, " erro="
+    sget v2, Lcom/dsemu/drastic/Dual;->e1:I
+    invoke-static {v0, v1, v2}, Lcom/dsemu/drastic/Dual;->add(Ljava/lang/StringBuilder;Ljava/lang/String;I)V
+    const-string v1, "/"
+    sget v2, Lcom/dsemu/drastic/Dual;->e2:I
+    invoke-static {v0, v1, v2}, Lcom/dsemu/drastic/Dual;->add(Ljava/lang/StringBuilder;Ljava/lang/String;I)V
+    const-string v1, " sep="
+    sget-boolean v2, Lcom/dsemu/drastic/Dual;->split:Z
+    invoke-static {v0, v1, v2}, Lcom/dsemu/drastic/Dual;->add(Ljava/lang/StringBuilder;Ljava/lang/String;I)V
+    const-string v1, " ext="
+    sget-boolean v2, Lcom/dsemu/drastic/Dual;->external:Z
+    invoke-static {v0, v1, v2}, Lcom/dsemu/drastic/Dual;->add(Ljava/lang/StringBuilder;Ljava/lang/String;I)V
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v0
+    return-object v0
 .end method
