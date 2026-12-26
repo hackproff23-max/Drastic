@@ -330,7 +330,7 @@
     const-string v2, "(?m)^\\s*sampler:\\s*(\\w+)\\s*=\\s*0"
     invoke-static {v1, v2}, Lcom/dsemu/drastic/Dual;->find(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v2
-    const-string v3, "(?m)^\\s*shader\\s*=\\s*(\\S+)"
+    const-string v3, "(?m)^\\s*shader\\s*=\\s*(.*\\S)"
     invoke-static {v1, v3}, Lcom/dsemu/drastic/Dual;->find(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v3
     const/16 v4, 0x2f
