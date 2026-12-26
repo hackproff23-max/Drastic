@@ -27,5 +27,9 @@
 
     invoke-static {v0}, Lcom/dsemu/drastic/Dual;->init(Landroid/content/Context;)V
 
+    new-instance v0, Lcom/dsemu/drastic/FullScreen;
+    invoke-direct {v0}, Lcom/dsemu/drastic/FullScreen;-><init>()V
+    invoke-virtual {p0, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+
     return-void
 .end method
