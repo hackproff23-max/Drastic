@@ -622,7 +622,7 @@
     return-void
 .end method
 
-.method private static menuPos(Lcom/dsemu/drastic/DraSticActivity;Landroid/widget/RelativeLayout;II)V
+.method public static menuPos(Lcom/dsemu/drastic/DraSticActivity;Landroid/widget/RelativeLayout;II)V
     .locals 6
 
     iget-object v0, p0, Lcom/dsemu/drastic/DraSticActivity;->k:Landroid/widget/Button;
@@ -774,6 +774,10 @@
     iput v4, v5, Landroid/widget/RelativeLayout$LayoutParams;->topMargin:I
     invoke-virtual {v0, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
     :s_p
+    iget-object v0, p0, Lcom/dsemu/drastic/DraSticActivity;->q:[Landroid/widget/Button;
+    if-eqz v0, :no_ui
+    invoke-static {p0, p1, v0}, Lcom/dsemu/drastic/MenuUi;->attach(Lcom/dsemu/drastic/DraSticActivity;Landroid/widget/RelativeLayout;[Landroid/widget/Button;)V
+    :no_ui
     return-void
 .end method
 
@@ -8117,6 +8121,8 @@
 
 .method public onWindowFocusChanged(Z)V
     .locals 3
+
+    invoke-static {p0}, Lcom/dsemu/drastic/MenuUi;->full(Landroid/app/Activity;)V
 
     if-eqz p1, :cond_3
 
