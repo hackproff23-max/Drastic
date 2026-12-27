@@ -120,7 +120,7 @@
 
 .method public onPixelCopyFinished(I)V
     .locals 8
-    const-wide/16 v0, 0x190
+    const-wide/16 v0, 0x64
     if-nez p1, :wait
     const/16 v2, 0x28
     new-array v2, v2, [I
@@ -157,7 +157,7 @@
     iput v5, p0, Lcom/dsemu/drastic/HdIcone;->e:I
     iget-object v3, p0, Lcom/dsemu/drastic/HdIcone;->b:Landroid/view/View;
     invoke-virtual {v3}, Landroid/view/View;->performClick()Z
-    const-wide/16 v0, 0x4b0
+    const-wide/16 v0, 0x12c
     goto :wait
     :ok
     iput v5, p0, Lcom/dsemu/drastic/HdIcone;->e:I
