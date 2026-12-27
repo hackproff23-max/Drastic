@@ -92,6 +92,12 @@
     and-int/lit16 v5, v5, 0xff
     and-int/lit16 v3, v3, 0xff
     # v4=vermelho v5=verde v3=azul
+    const/4 v6, 0x4
+    if-ne p2, v6, :normal
+    const/16 v6, 0x10
+    if-ge v5, v6, :next
+    goto :hit
+    :normal
     if-eqz p2, :dark
     const/4 v6, 0x1
     if-eq p2, v6, :white
@@ -176,6 +182,16 @@
     if-lt v4, v7, :decide
     const/4 v2, 0x1
     :decide
+    const/16 v4, 0x38
+    new-array v4, v4, [I
+    fill-array-data v4, :pts_PRETA
+    const/4 v7, 0x4
+    invoke-direct {p0, v4, v7}, Lcom/dsemu/drastic/HdIcone;->count([II)I
+    move-result v4
+    const/16 v7, 0x36
+    if-lt v4, v7, :fim_preta
+    const/4 v2, 0x1
+    :fim_preta
     const/16 v4, 0x18
     new-array v4, v4, [I
     fill-array-data v4, :pts_BC
@@ -433,5 +449,64 @@
         0x10045
         0x10059
         0x1006d
+    .end array-data
+    :pts_PRETA
+    .array-data 4
+        0xed86
+        0xed97
+        0xeda8
+        0xedb9
+        0xedca
+        0xeddb
+        0xedec
+        0xedfd
+        0x11946
+        0x11957
+        0x11968
+        0x11979
+        0x1198a
+        0x1199b
+        0x119ac
+        0x119bd
+        0x14506
+        0x14517
+        0x14528
+        0x14539
+        0x1454a
+        0x1455b
+        0x1456c
+        0x1457d
+        0x170c6
+        0x170d7
+        0x170e8
+        0x170f9
+        0x1710a
+        0x1711b
+        0x1712c
+        0x1713d
+        0x19c86
+        0x19c97
+        0x19ca8
+        0x19cb9
+        0x19cca
+        0x19cdb
+        0x19cec
+        0x19cfd
+        0x1c846
+        0x1c857
+        0x1c868
+        0x1c879
+        0x1c88a
+        0x1c89b
+        0x1c8ac
+        0x1c8bd
+        0x1f406
+        0x1f417
+        0x1f428
+        0x1f439
+        0x1f44a
+        0x1f45b
+        0x1f46c
+        0x1f47d
     .end array-data
 .end method
