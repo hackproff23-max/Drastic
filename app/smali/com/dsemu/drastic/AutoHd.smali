@@ -58,6 +58,7 @@
     instance-of v0, p1, Lcom/dsemu/drastic/DraSticEmuActivity;
     if-eqz v0, :end
     iput-object p1, p0, Lcom/dsemu/drastic/AutoHd;->act:Landroid/app/Activity;
+    invoke-static {p1}, Lcom/dsemu/drastic/Analog;->attach(Landroid/app/Activity;)V
     new-instance v0, Landroid/widget/TextView;
     invoke-direct {v0, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
     const-string v1, "HD"
