@@ -23,64 +23,118 @@
     return-void
 .end method
 
-.method public static attach(Landroid/app/Activity;)V
-    .locals 8
+.method private static make(Landroid/app/Activity;)Lcom/dsemu/drastic/Analog;
+    .locals 6
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
     move-result-object v0
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v0
+    check-cast v0, Landroid/view/ViewGroup;
     const-string v1, "analog"
     invoke-virtual {v0, v1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
-    move-result-object v0
-    if-nez v0, :end
-    new-instance v0, Lcom/dsemu/drastic/Analog;
-    invoke-direct {v0, p0}, Lcom/dsemu/drastic/Analog;-><init>(Landroid/content/Context;)V
-    invoke-virtual {v0, v1}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+    move-result-object v2
+    if-eqz v2, :novo
     const/4 v2, 0x0
-    invoke-virtual {p0, v1, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    return-object v2
+
+    :novo
+    new-instance v2, Lcom/dsemu/drastic/Analog;
+    invoke-direct {v2, p0}, Lcom/dsemu/drastic/Analog;-><init>(Landroid/content/Context;)V
+    invoke-virtual {v2, v1}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+    const/4 v3, 0x0
+    invoke-virtual {p0, v1, v3}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
     move-result-object v3
-    iput-object v3, v0, Lcom/dsemu/drastic/Analog;->pref:Landroid/content/SharedPreferences;
-    move-object v4, p0
-    check-cast v4, Lcom/dsemu/drastic/DraSticEmuActivity;
-    invoke-static {v4}, Lcom/dsemu/drastic/DraSticEmuActivity;->a(Lcom/dsemu/drastic/DraSticEmuActivity;)Lcom/dsemu/drastic/DraSticGlView;
-    move-result-object v4
-    iput-object v4, v0, Lcom/dsemu/drastic/Analog;->gl:Lcom/dsemu/drastic/DraSticGlView;
+    iput-object v3, v2, Lcom/dsemu/drastic/Analog;->pref:Landroid/content/SharedPreferences;
     new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
     const/16 v5, 0xfa
     invoke-direct {v4, v5, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
-    invoke-virtual {p0, v0, v4}, Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-    const-string v4, "x"
-    const/16 v5, 0x140
-    invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-    move-result v4
-    int-to-float v4, v4
-    invoke-virtual {v0, v4}, Landroid/view/View;->setX(F)V
-    const-string v4, "y"
-    const/16 v5, 0x190
-    invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-    move-result v4
-    int-to-float v4, v4
-    invoke-virtual {v0, v4}, Landroid/view/View;->setY(F)V
-    new-instance v4, Landroid/widget/TextView;
-    invoke-direct {v4, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-    const v5, -0x34000000
-    invoke-virtual {v4, v5}, Landroid/view/View;->setBackgroundColor(I)V
-    const/4 v5, -0x1
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
-    const/16 v5, 0x18
-    invoke-virtual {v4, v5, v5, v5, v5}, Landroid/view/View;->setPadding(IIII)V
-    invoke-virtual {v4, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-    iput-object v4, v0, Lcom/dsemu/drastic/Analog;->btn:Landroid/widget/TextView;
-    new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
-    const/4 v6, -0x2
-    const/16 v7, 0x51
-    invoke-direct {v5, v6, v6, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
-    const/16 v6, 0x6e
-    iput v6, v5, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
-    invoke-virtual {p0, v4, v5}, Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-    invoke-direct {v0}, Lcom/dsemu/drastic/Analog;->label()V
+    invoke-virtual {v0, v2, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {v2}, Lcom/dsemu/drastic/Analog;->place()V
+    return-object v2
+.end method
+
+.method public static attach(Landroid/app/Activity;)V
+    .locals 2
+    invoke-static {p0}, Lcom/dsemu/drastic/Analog;->make(Landroid/app/Activity;)Lcom/dsemu/drastic/Analog;
+    move-result-object v0
+    if-eqz v0, :end
+    check-cast p0, Lcom/dsemu/drastic/DraSticEmuActivity;
+    invoke-static {p0}, Lcom/dsemu/drastic/DraSticEmuActivity;->a(Lcom/dsemu/drastic/DraSticEmuActivity;)Lcom/dsemu/drastic/DraSticGlView;
+    move-result-object v1
+    iput-object v1, v0, Lcom/dsemu/drastic/Analog;->gl:Lcom/dsemu/drastic/DraSticGlView;
     invoke-virtual {v0}, Lcom/dsemu/drastic/Analog;->run()V
     :end
+    return-void
+.end method
+
+# so age na tela "Layout do controle"
+.method public static editor(Landroid/app/Activity;)V
+    .locals 7
+    instance-of v0, p0, Lcom/dsemu/drastic/ui/Customizer;
+    if-eqz v0, :end
+    invoke-static {p0}, Lcom/dsemu/drastic/Analog;->make(Landroid/app/Activity;)Lcom/dsemu/drastic/Analog;
+    move-result-object v0
+    if-eqz v0, :end
+    const/4 v1, 0x1
+    iput-boolean v1, v0, Lcom/dsemu/drastic/Analog;->edit:Z
+
+    new-instance v1, Landroid/widget/TextView;
+    invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const v2, -0x34000000
+    invoke-virtual {v1, v2}, Landroid/view/View;->setBackgroundColor(I)V
+    const/4 v2, -0x1
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    const/16 v2, 0x18
+    invoke-virtual {v1, v2, v2, v2, v2}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {v1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    iput-object v1, v0, Lcom/dsemu/drastic/Analog;->btn:Landroid/widget/TextView;
+
+    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
+    const/4 v3, -0x2
+    const/16 v4, 0x51
+    invoke-direct {v2, v3, v3, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    const/16 v3, 0x6e
+    iput v3, v2, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v3
+    invoke-virtual {v3}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v3
+    check-cast v3, Landroid/view/ViewGroup;
+    invoke-virtual {v3, v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-direct {v0}, Lcom/dsemu/drastic/Analog;->label()V
+    invoke-direct {v0}, Lcom/dsemu/drastic/Analog;->show()V
+    :end
+    return-void
+.end method
+
+.method private place()V
+    .locals 4
+    iget-object v0, p0, Lcom/dsemu/drastic/Analog;->pref:Landroid/content/SharedPreferences;
+    const-string v1, "x"
+    const/16 v2, 0x140
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+    move-result v1
+    int-to-float v1, v1
+    invoke-virtual {p0, v1}, Landroid/view/View;->setX(F)V
+    const-string v1, "y"
+    const/16 v2, 0x190
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+    move-result v1
+    int-to-float v1, v1
+    invoke-virtual {p0, v1}, Landroid/view/View;->setY(F)V
+    return-void
+.end method
+
+.method private show()V
+    .locals 2
+    invoke-direct {p0}, Lcom/dsemu/drastic/Analog;->on()Z
+    move-result v0
+    const/4 v1, 0x4
+    if-eqz v0, :set
+    const/4 v1, 0x0
+    :set
+    invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
     return-void
 .end method
 
@@ -119,6 +173,7 @@
     invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
     invoke-direct {p0}, Lcom/dsemu/drastic/Analog;->label()V
+    invoke-direct {p0}, Lcom/dsemu/drastic/Analog;->show()V
     return-void
 .end method
 
@@ -127,26 +182,20 @@
     iget-object v0, p0, Lcom/dsemu/drastic/Analog;->gl:Lcom/dsemu/drastic/DraSticGlView;
     invoke-static {v0}, Lcom/dsemu/drastic/DraSticGlView;->D(Lcom/dsemu/drastic/DraSticGlView;)Z
     move-result v0
-    iget-boolean v1, p0, Lcom/dsemu/drastic/Analog;->edit:Z
-    if-eq v0, v1, :same
+    if-eqz v0, :jogo
+    # menu circular aberto: esconde e solta as direcoes
     const/4 v1, 0x0
     invoke-direct {p0, v1}, Lcom/dsemu/drastic/Analog;->send(I)V
-    iput-boolean v0, p0, Lcom/dsemu/drastic/Analog;->edit:Z
-    :same
-    const/16 v1, 0x8
-    if-eqz v0, :btn
-    const/4 v1, 0x0
-    :btn
-    iget-object v2, p0, Lcom/dsemu/drastic/Analog;->btn:Landroid/widget/TextView;
-    invoke-virtual {v2, v1}, Landroid/view/View;->setVisibility(I)V
-    invoke-direct {p0}, Lcom/dsemu/drastic/Analog;->on()Z
-    move-result v0
     const/4 v1, 0x4
-    if-eqz v0, :vis
-    const/4 v1, 0x0
-    :vis
     invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
-    const-wide/16 v0, 0x12c
+    goto :depois
+
+    :jogo
+    invoke-direct {p0}, Lcom/dsemu/drastic/Analog;->place()V
+    invoke-direct {p0}, Lcom/dsemu/drastic/Analog;->show()V
+
+    :depois
+    const-wide/16 v0, 0x64
     invoke-virtual {p0, p0, v0, v1}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
     return-void
 .end method

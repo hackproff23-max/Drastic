@@ -55,6 +55,7 @@
 
 .method public onActivityResumed(Landroid/app/Activity;)V
     .locals 5
+    invoke-static {p1}, Lcom/dsemu/drastic/Analog;->editor(Landroid/app/Activity;)V
     instance-of v0, p1, Lcom/dsemu/drastic/DraSticEmuActivity;
     if-eqz v0, :end
     iput-object p1, p0, Lcom/dsemu/drastic/AutoHd;->act:Landroid/app/Activity;
