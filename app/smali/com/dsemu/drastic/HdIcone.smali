@@ -28,8 +28,8 @@
     move-result-object v1
     iput-object v1, v0, Lcom/dsemu/drastic/HdIcone;->a:Landroid/view/SurfaceView;
     iput-object p1, v0, Lcom/dsemu/drastic/HdIcone;->b:Landroid/view/View;
-    const/16 v1, 0x94
-    const/16 v2, 0x56
+    const/16 v1, 0x320
+    const/16 v2, 0x168
     sget-object v3, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
     invoke-static {v1, v2, v3}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
     move-result-object v1
@@ -60,23 +60,9 @@
     if-eqz v0, :stop
     :try_start
     iget-object v0, p0, Lcom/dsemu/drastic/HdIcone;->a:Landroid/view/SurfaceView;
-    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
-    move-result v1
-    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
-    move-result v2
-    mul-int/lit16 v3, v1, 0x5a4
-    div-int/lit16 v3, v3, 0x640
-    mul-int/lit8 v4, v2, 0x24
-    div-int/lit16 v4, v4, 0x2d0
-    mul-int/lit16 v5, v1, 0x638
-    div-int/lit16 v5, v5, 0x640
-    mul-int/lit8 v6, v2, 0x7a
-    div-int/lit16 v6, v6, 0x2d0
-    new-instance v7, Landroid/graphics/Rect;
-    invoke-direct {v7, v3, v4, v5, v6}, Landroid/graphics/Rect;-><init>(IIII)V
     iget-object v1, p0, Lcom/dsemu/drastic/HdIcone;->c:Landroid/graphics/Bitmap;
     iget-object v2, p0, Lcom/dsemu/drastic/HdIcone;->d:Landroid/os/Handler;
-    invoke-static {v0, v7, v1, p0, v2}, Landroid/view/PixelCopy;->request(Landroid/view/SurfaceView;Landroid/graphics/Rect;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V
+    invoke-static {v0, v1, p0, v2}, Landroid/view/PixelCopy;->request(Landroid/view/SurfaceView;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V
     :try_end
     .catch Ljava/lang/Exception; {:try_start .. :try_end} :fail
     return-void
@@ -87,7 +73,7 @@
     return-void
 .end method
 
-.method private count([IZ)I
+.method private count([II)I
     .locals 7
     iget-object v0, p0, Lcom/dsemu/drastic/HdIcone;->c:Landroid/graphics/Bitmap;
     const/4 v1, 0x0
@@ -96,19 +82,44 @@
     array-length v3, p1
     if-ge v2, v3, :done
     aget v3, p1, v2
-    rem-int/lit16 v4, v3, 0x94
-    div-int/lit16 v5, v3, 0x94
+    rem-int/lit16 v4, v3, 0x320
+    div-int/lit16 v5, v3, 0x320
     invoke-virtual {v0, v4, v5}, Landroid/graphics/Bitmap;->getPixel(II)I
     move-result v3
-    shr-int/lit8 v3, v3, 0x8
+    shr-int/lit8 v4, v3, 0x10
+    and-int/lit16 v4, v4, 0xff
+    shr-int/lit8 v5, v3, 0x8
+    and-int/lit16 v5, v5, 0xff
     and-int/lit16 v3, v3, 0xff
+    # v4=vermelho v5=verde v3=azul
     if-eqz p2, :dark
-    const/16 v4, 0xc3
-    if-le v3, v4, :next
+    const/4 v6, 0x1
+    if-eq p2, v6, :white
+    const/4 v6, 0x2
+    if-eq p2, v6, :cream
+    const/16 v6, 0x6e
+    if-le v3, v6, :next
+    const/16 v6, 0x50
+    if-ge v4, v6, :next
+    const/16 v6, 0x28
+    if-le v5, v6, :next
+    const/16 v6, 0x82
+    if-ge v5, v6, :next
+    goto :hit
+    :cream
+    const/16 v6, 0xbe
+    if-le v4, v6, :next
+    if-le v5, v6, :next
+    const/16 v6, 0x82
+    if-le v3, v6, :next
+    goto :hit
+    :white
+    const/16 v6, 0xc3
+    if-le v5, v6, :next
     goto :hit
     :dark
-    const/16 v4, 0x78
-    if-ge v3, v4, :next
+    const/16 v6, 0x78
+    if-ge v5, v6, :next
     :hit
     add-int/lit8 v1, v1, 0x1
     :next
@@ -126,13 +137,13 @@
     new-array v2, v2, [I
     fill-array-data v2, :white
     const/4 v3, 0x1
-    invoke-direct {p0, v2, v3}, Lcom/dsemu/drastic/HdIcone;->count([IZ)I
+    invoke-direct {p0, v2, v3}, Lcom/dsemu/drastic/HdIcone;->count([II)I
     move-result v4
     const/16 v2, 0x18
     new-array v2, v2, [I
     fill-array-data v2, :black
     const/4 v5, 0x0
-    invoke-direct {p0, v2, v5}, Lcom/dsemu/drastic/HdIcone;->count([IZ)I
+    invoke-direct {p0, v2, v5}, Lcom/dsemu/drastic/HdIcone;->count([II)I
     move-result v6
     # quadro todo preto (troca de tela): ignora
     if-nez v4, :judge
@@ -146,6 +157,25 @@
     if-lt v6, v7, :state
     const/4 v2, 0x1
     :state
+    # balao de texto tambem pede HD desligado
+    const/16 v4, 0x18
+    new-array v4, v4, [I
+    fill-array-data v4, :cream_pts
+    const/4 v7, 0x2
+    invoke-direct {p0, v4, v7}, Lcom/dsemu/drastic/HdIcone;->count([II)I
+    move-result v4
+    const/16 v7, 0x14
+    if-lt v4, v7, :decide
+    const/16 v4, 0x20
+    new-array v4, v4, [I
+    fill-array-data v4, :blue_pts
+    const/4 v7, 0x3
+    invoke-direct {p0, v4, v7}, Lcom/dsemu/drastic/HdIcone;->count([II)I
+    move-result v4
+    const/16 v7, 0x18
+    if-lt v4, v7, :decide
+    const/4 v2, 0x1
+    :decide
     # icone visivel pede HD desligado; sumido pede HD ligado
     sget-boolean v3, Lf0/h;->V0:Z
     if-ne v3, v2, :ok
@@ -166,72 +196,134 @@
     return-void
     :white
     .array-data 4
-        0x177
-        0x1e1
-        0x1ea
-        0x38e
-        0x423
-        0x4b6
-        0x5ae
-        0x610
-        0x6a1
-        0x705
-        0x798
-        0x82b
-        0x861
-        0x954
-        0xa58
-        0xb13
-        0xc39
-        0xccf
-        0xdd1
-        0xe67
-        0xf1e
-        0x1020
-        0x10b6
-        0x116e
-        0x130a
-        0x155a
-        0x1683
-        0x17ad
-        0x1a14
-        0x1b3c
-        0x1d79
-        0x1e3d
-        0x1f66
-        0x218d
-        0x2340
-        0x23dc
-        0x2503
-        0x26b5
-        0x2996
-        0x2bdd
+        0x3e59
+        0x3e44
+        0x3e49
+        0x447d
+        0x447d
+        0x479d
+        0x47cf
+        0x4ad6
+        0x4ad4
+        0x4ddc
+        0x4ddc
+        0x50fb
+        0x5116
+        0x541c
+        0x5454
+        0x573d
+        0x5a5c
+        0x5d7d
+        0x5db4
+        0x60d5
+        0x63bd
+        0x63f4
+        0x6715
+        0x69fd
+        0x6d57
+        0x7397
+        0x76b7
+        0x79d8
+        0x7fda
+        0x82fa
+        0x897a
+        0x8c68
+        0x8f89
+        0x95b4
+        0x991a
+        0x9bf4
+        0x9f13
+        0xa278
+        0xa8b7
+        0xaef2
     .end array-data
     :black
     .array-data 4
-        0x219
-        0x3e4
-        0x763
-        0xca2
-        0xef3
-        0x101c
-        0x1145
-        0x1301
-        0x167e
-        0x1838
-        0x1963
-        0x1d72
-        0x1e9c
-        0x1fc5
-        0x217e
-        0x24f2
-        0x2740
-        0x2988
-        0x2b37
-        0x2bc6
-        0x2cb9
-        0x2d72
-        0x2f12
-        0x2f1b
+        0x3e60
+        0x44a8
+        0x4e0b
+        0x5a91
+        0x60d1
+        0x63f2
+        0x6712
+        0x6d52
+        0x76b5
+        0x79d4
+        0x7cf5
+        0x8977
+        0x8c98
+        0x8fb8
+        0x92d7
+        0x9c35
+        0xa274
+        0xa8b0
+        0xaee9
+        0xaee7
+        0xb1ec
+        0xb51f
+        0xb831
+        0xb835
+    .end array-data
+    :cream_pts
+    .array-data 4
+        0x2d568
+        0x2e1dc
+        0x2e4e4
+        0x2e4f8
+        0x2e53e
+        0x2e552
+        0x2e566
+        0x2e57a
+        0x2e64c
+        0x2e660
+        0x2e674
+        0x2e688
+        0x2e69c
+        0x2e6b0
+        0x2e6c4
+        0x2e6d8
+        0x2e6ec
+        0x2e700
+        0x2e714
+        0x2e728
+        0x2e73c
+        0x2e750
+        0x2e781
+        0x2e795
+    .end array-data
+    :blue_pts
+    .array-data 4
+        0x31426
+        0x323c9
+        0x3305d
+        0x31907
+        0x31ea3
+        0x321fd
+        0x32558
+        0x328e7
+        0x32e57
+        0x331c7
+        0x37839
+        0x37e63
+        0x3848f
+        0x38abb
+        0x37607
+        0x37963
+        0x37cbf
+        0x3801b
+        0x385bb
+        0x38917
+        0x38c73
+        0x3a249
+        0x3a889
+        0x3aec9
+        0x3b50c
+        0x3bb53
+        0x3c19d
+        0x3c7ea
+        0x3ce39
+        0x3d489
+        0x3dadb
+        0x3e12d
     .end array-data
 .end method
