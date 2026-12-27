@@ -184,6 +184,7 @@
     move-result v0
     if-eqz v0, :jogo
     # menu circular aberto: esconde e solta as direcoes
+    :escondido
     const/4 v1, 0x0
     invoke-direct {p0, v1}, Lcom/dsemu/drastic/Analog;->send(I)V
     const/4 v1, 0x4
@@ -191,6 +192,15 @@
     goto :depois
 
     :jogo
+    # modos 1 e 3 = botoes virtuais escondidos
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object v0
+    invoke-static {v0}, Lf0/h;->q(Landroid/content/Context;)I
+    move-result v0
+    const/4 v1, 0x1
+    if-eq v0, v1, :escondido
+    const/4 v1, 0x3
+    if-eq v0, v1, :escondido
     invoke-direct {p0}, Lcom/dsemu/drastic/Analog;->place()V
     invoke-direct {p0}, Lcom/dsemu/drastic/Analog;->show()V
 
