@@ -21,6 +21,10 @@
 
     invoke-static {p0}, Lcom/dsemu/drastic/CrashLog;->install(Landroid/content/Context;)V
 
+    new-instance v0, Lcom/dsemu/drastic/AutoHd;
+    invoke-direct {v0}, Lcom/dsemu/drastic/AutoHd;-><init>()V
+    invoke-virtual {p0, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
