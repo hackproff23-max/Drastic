@@ -55,6 +55,7 @@
 
 .method public onActivityResumed(Landroid/app/Activity;)V
     .locals 5
+    invoke-static {p1}, Lcom/dsemu/drastic/AutoSave;->resume(Landroid/app/Activity;)V
     invoke-static {p1}, Lcom/dsemu/drastic/Analog;->editor(Landroid/app/Activity;)V
     instance-of v0, p1, Lcom/dsemu/drastic/DraSticEmuActivity;
     if-eqz v0, :end
@@ -84,6 +85,7 @@
 
 .method public onActivityPaused(Landroid/app/Activity;)V
     .locals 3
+    invoke-static {p1}, Lcom/dsemu/drastic/AutoSave;->pause(Landroid/app/Activity;)V
     instance-of v0, p1, Lcom/dsemu/drastic/DraSticEmuActivity;
     if-eqz v0, :end
     iget-object v1, p0, Lcom/dsemu/drastic/AutoHd;->b:Landroid/widget/TextView;
