@@ -75,6 +75,7 @@
     iput v3, v2, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
     invoke-virtual {p1, v0, v2}, Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     iput-object v0, p0, Lcom/dsemu/drastic/AutoHd;->b:Landroid/widget/TextView;
+    invoke-static {p1, v0}, Lcom/dsemu/drastic/HdIcone;->start(Landroid/app/Activity;Landroid/view/View;)V
     :end
     return-void
 .end method
