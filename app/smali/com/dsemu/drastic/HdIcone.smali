@@ -176,6 +176,42 @@
     if-lt v4, v7, :decide
     const/4 v2, 0x1
     :decide
+    const/16 v4, 0x18
+    new-array v4, v4, [I
+    fill-array-data v4, :pts_BC
+    const/4 v7, 0x2
+    invoke-direct {p0, v4, v7}, Lcom/dsemu/drastic/HdIcone;->count([II)I
+    move-result v4
+    const/16 v7, 0x14
+    if-lt v4, v7, :fim_B
+    const/16 v4, 0x10
+    new-array v4, v4, [I
+    fill-array-data v4, :pts_BD
+    const/4 v7, 0x0
+    invoke-direct {p0, v4, v7}, Lcom/dsemu/drastic/HdIcone;->count([II)I
+    move-result v4
+    const/16 v7, 0xd
+    if-lt v4, v7, :fim_B
+    const/4 v2, 0x1
+    :fim_B
+    const/16 v4, 0xc
+    new-array v4, v4, [I
+    fill-array-data v4, :pts_SC
+    const/4 v7, 0x2
+    invoke-direct {p0, v4, v7}, Lcom/dsemu/drastic/HdIcone;->count([II)I
+    move-result v4
+    const/16 v7, 0xa
+    if-lt v4, v7, :fim_S
+    const/16 v4, 0x8
+    new-array v4, v4, [I
+    fill-array-data v4, :pts_SD
+    const/4 v7, 0x0
+    invoke-direct {p0, v4, v7}, Lcom/dsemu/drastic/HdIcone;->count([II)I
+    move-result v4
+    const/16 v7, 0x7
+    if-lt v4, v7, :fim_S
+    const/4 v2, 0x1
+    :fim_S
     # icone visivel pede HD desligado; sumido pede HD ligado
     sget-boolean v3, Lf0/h;->V0:Z
     if-ne v3, v2, :ok
@@ -325,5 +361,77 @@
         0x3d489
         0x3dadb
         0x3e12d
+    .end array-data
+    :pts_BC
+    .array-data 4
+        0x4236
+        0x54f8
+        0x429a
+        0x45a1
+        0x45df
+        0x48e6
+        0x4bed
+        0x4c2b
+        0x4f32
+        0x5239
+        0x5277
+        0x557e
+        0x5885
+        0x5b8c
+        0x5bca
+        0x5ed1
+        0x61d8
+        0x6216
+        0x651d
+        0x6824
+        0x6b2b
+        0x6b69
+        0x6e70
+        0x7177
+    .end array-data
+    :pts_BD
+    .array-data 4
+        0x2c59
+        0x2fbb
+        0x3013
+        0x32e6
+        0x3bf9
+        0x3c51
+        0x581c
+        0x617f
+        0x67ef
+        0x777a
+        0x77d2
+        0x7aa5
+        0x7afd
+        0x80f3
+        0x814b
+        0x841e
+    .end array-data
+    :pts_SC
+    .array-data 4
+        0xf0a7
+        0xf3c7
+        0xf6e7
+        0xfa07
+        0xf0ce
+        0xf3f0
+        0xf711
+        0xfa32
+        0xf0ad
+        0xf0b4
+        0xf0bb
+        0xf0c2
+    .end array-data
+    :pts_SD
+    .array-data 4
+        0xdde2
+        0xea7b
+        0xed87
+        0xed9b
+        0xedaf
+        0x10045
+        0x10059
+        0x1006d
     .end array-data
 .end method
