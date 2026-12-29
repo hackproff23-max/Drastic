@@ -105,6 +105,8 @@
     iput v3, v2, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
     invoke-virtual {p1, v0, v2}, Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     iput-object v0, p0, Lcom/dsemu/drastic/AutoHd;->b:Landroid/widget/TextView;
+    invoke-static {p1}, Lcom/dsemu/drastic/Esconde;->add(Landroid/app/Activity;)V
+
     invoke-static {p1, v0}, Lcom/dsemu/drastic/HdIcone;->start(Landroid/app/Activity;Landroid/view/View;)V
     :end
     return-void
@@ -115,6 +117,8 @@
     invoke-static {p1}, Lcom/dsemu/drastic/AutoSave;->pause(Landroid/app/Activity;)V
     instance-of v0, p1, Lcom/dsemu/drastic/DraSticEmuActivity;
     if-eqz v0, :end
+
+    invoke-static {}, Lcom/dsemu/drastic/Esconde;->remove()V
     iget-object v1, p0, Lcom/dsemu/drastic/AutoHd;->b:Landroid/widget/TextView;
     if-eqz v1, :end
     invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
