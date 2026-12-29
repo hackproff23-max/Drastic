@@ -229,6 +229,10 @@
     const/4 v2, 0x1
     :fim_S
     # icone visivel pede HD desligado; sumido pede HD ligado
+    sget-boolean v3, Lcom/dsemu/drastic/AutoHd;->off:Z
+
+    if-nez v3, :ok
+
     sget-boolean v3, Lf0/h;->V0:Z
     if-ne v3, v2, :ok
     iget v3, p0, Lcom/dsemu/drastic/HdIcone;->e:I
@@ -237,8 +241,7 @@
     const/4 v4, 0x2
     if-lt v3, v4, :wait
     iput v5, p0, Lcom/dsemu/drastic/HdIcone;->e:I
-    iget-object v3, p0, Lcom/dsemu/drastic/HdIcone;->b:Landroid/view/View;
-    invoke-virtual {v3}, Landroid/view/View;->performClick()Z
+    invoke-static {}, Lcom/dsemu/drastic/AutoHd;->troca()V
     const-wide/16 v0, 0x12c
     goto :wait
     :ok

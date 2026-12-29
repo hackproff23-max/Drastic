@@ -3,31 +3,58 @@
 .implements Landroid/app/Application$ActivityLifecycleCallbacks;
 .implements Landroid/view/View$OnClickListener;
 
+.field public static off:Z
+
+.field private static inst:Lcom/dsemu/drastic/AutoHd;
+
 .field private b:Landroid/widget/TextView;
 .field private act:Landroid/app/Activity;
 
 .method public constructor <init>()V
     .locals 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    sput-object p0, Lcom/dsemu/drastic/AutoHd;->inst:Lcom/dsemu/drastic/AutoHd;
     return-void
 .end method
 
 .method public onClick(Landroid/view/View;)V
+    .locals 2
+    sget-boolean v0, Lcom/dsemu/drastic/AutoHd;->off:Z
+    xor-int/lit8 v0, v0, 0x1
+    sput-boolean v0, Lcom/dsemu/drastic/AutoHd;->off:Z
+    if-eqz v0, :paint
+    sget-boolean v1, Lf0/h;->D0:Z
+    invoke-direct {p0, v1}, Lcom/dsemu/drastic/AutoHd;->apply(Z)V
+    :paint
+    check-cast p1, Landroid/widget/TextView;
+    invoke-direct {p0, p1}, Lcom/dsemu/drastic/AutoHd;->paint(Landroid/widget/TextView;)V
+    return-void
+.end method
+
+.method public static troca()V
+    .locals 2
+    sget-object v0, Lcom/dsemu/drastic/AutoHd;->inst:Lcom/dsemu/drastic/AutoHd;
+    sget-boolean v1, Lf0/h;->V0:Z
+    xor-int/lit8 v1, v1, 0x1
+    invoke-direct {v0, v1}, Lcom/dsemu/drastic/AutoHd;->apply(Z)V
+    return-void
+.end method
+
+.method private apply(Z)V
     .locals 4
+    sget-boolean v0, Lf0/h;->V0:Z
+    if-eq v0, p1, :same
     iget-object v0, p0, Lcom/dsemu/drastic/AutoHd;->act:Landroid/app/Activity;
     check-cast v0, Lcom/dsemu/drastic/DraSticEmuActivity;
     invoke-static {v0}, Lcom/dsemu/drastic/DraSticEmuActivity;->a(Lcom/dsemu/drastic/DraSticEmuActivity;)Lcom/dsemu/drastic/DraSticGlView;
     move-result-object v0
     invoke-virtual {v0}, Lcom/dsemu/drastic/DraSticGlView;->onPause()V
-    sget-boolean v1, Lf0/h;->V0:Z
-    xor-int/lit8 v1, v1, 0x1
-    sput-boolean v1, Lf0/h;->V0:Z
+    sput-boolean p1, Lf0/h;->V0:Z
     invoke-static {}, Lf0/h;->n()J
     move-result-wide v2
     invoke-static {v2, v3}, Lcom/dsemu/drastic/DraSticJNI;->applyConfig(J)V
     invoke-virtual {v0}, Lcom/dsemu/drastic/DraSticGlView;->onResume()V
-    check-cast p1, Landroid/widget/TextView;
-    invoke-direct {p0, p1}, Lcom/dsemu/drastic/AutoHd;->paint(Landroid/widget/TextView;)V
+    :same
     return-void
 .end method
 
@@ -42,8 +69,8 @@
     invoke-virtual {v0, v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
     const v2, 0x55808080
     const v3, -0x55000001
-    sget-boolean v1, Lf0/h;->V0:Z
-    if-eqz v1, :off
+    sget-boolean v1, Lcom/dsemu/drastic/AutoHd;->off:Z
+    if-nez v1, :off
     const v2, -0x66333334
     const v3, -0xbbbbbc
     :off
