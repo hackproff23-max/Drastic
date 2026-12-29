@@ -54,6 +54,7 @@
     iput v2, v1, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
     invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     sput-object v0, Lcom/dsemu/drastic/Esconde;->b:Landroid/view/View;
+    invoke-static {p0}, Lcom/dsemu/drastic/Troca;->add(Landroid/app/Activity;)V
     return-void
 .end method
 
@@ -67,5 +68,6 @@
     if-eqz v1, :end
     invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
     :end
+    invoke-static {}, Lcom/dsemu/drastic/Troca;->remove()V
     return-void
 .end method
